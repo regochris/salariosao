@@ -104,7 +104,7 @@ export default async function Moderacao({ searchParams }: { searchParams: Promis
                 </div>
               </div>
 
-              {p.motivo_revisao && <p className="m-0 mt-3 rounded-[10px] bg-warning/10 px-3 py-2 text-sm text-warning">⚠ {p.motivo_revisao}</p>}
+              {p.motivo_revisao && <p className="m-0 mt-3 rounded-[2px] bg-warning/10 px-3 py-2 text-sm text-warning">⚠ {p.motivo_revisao}</p>}
 
               <dl className="m-0 mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4">
                 {[

@@ -16,9 +16,9 @@ export function SectorBar({ label, valor, max, sector }: Props) {
         <span>{label}</span>
         <span className="num font-semibold">{formatKz(valor)}</span>
       </div>
-      <div aria-hidden className="h-2.5 rounded-full bg-surface-2">
+      <div aria-hidden className="h-2.5 rounded-[2px] bg-surface-2">
         <div
-          className={`h-full rounded-full ${sector === "publico" ? "bg-accent" : "bg-primary"}`}
+          className={`h-full rounded-[2px] ${sector === "publico" ? "bg-accent" : "bg-primary"}`}
           style={{ width: `${pct}%` }}
         />
       </div>

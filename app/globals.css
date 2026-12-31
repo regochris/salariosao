@@ -94,8 +94,8 @@
   --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --radius-tile: 18px;
-  --radius-pill: 980px;
+  --radius-tile: 4px;
+  --radius-pill: 2px;
 }
 
 /* Estilos de base dentro de @layer base, para as classes do Tailwind (ex.: text-on-primary) terem prioridade */

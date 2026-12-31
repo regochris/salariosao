@@ -25,11 +25,11 @@ export function AdminNav({ contagens }: { contagens: Record<string, number> }) {
             key={i.href}
             href={i.href}
             aria-current={activo ? "page" : undefined}
-            className={`plain flex min-h-10 shrink-0 items-center gap-2.5 rounded-[10px] px-3 text-[15px] text-ink no-underline transition-colors ${activo ? "bg-bg font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.06)]" : "hover:bg-surface-2"}`}
+            className={`plain flex min-h-10 shrink-0 items-center gap-2.5 rounded-[2px] px-3 text-[15px] text-ink no-underline transition-colors ${activo ? "bg-bg font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.06)]" : "hover:bg-surface-2"}`}
           >
             <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={i.d} /></svg>
             {i.nome}
-            {n > 0 && <span className="num ml-auto min-w-[22px] rounded-full bg-warning px-1.5 text-center text-xs leading-5 font-semibold text-white">{n}</span>}
+            {n > 0 && <span className="num ml-auto min-w-[22px] rounded-[2px] bg-warning px-1.5 text-center text-xs leading-5 font-semibold text-white">{n}</span>}
           </Link>
         );
       })}

@@ -22,5 +22,5 @@ export function PaginaTexto({ etiqueta, titulo, intro, actualizado, children }: 
 }
 
 export function Aviso({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-[14px] border border-warning/40 bg-surface px-4 py-3 text-[15px] text-ink">{children}</p>;
+  return <p className="rounded-[4px] border border-warning/40 bg-surface px-4 py-3 text-[15px] text-ink">{children}</p>;
 }

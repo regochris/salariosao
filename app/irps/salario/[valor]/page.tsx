@@ -38,7 +38,7 @@ export default async function SalarioValor({ params }: Params) {
   return (
     <Moldura>
       <nav aria-label="Caminho" className="text-sm text-muted">
-        <Link href="/irps">IRPS 2027</Link> / Salário de {kz(v)} Kz
+        <Link href="/irps">IRPS</Link> / Salário de {kz(v)} Kz
       </nav>
       <header className="flex flex-col gap-3">
         <h1 className="m-0 text-[34px] leading-[38px] font-bold tracking-[-0.7px] md:text-5xl md:leading-[52px] md:tracking-[-1px]">
@@ -72,7 +72,7 @@ export default async function SalarioValor({ params }: Params) {
           Taxa efectiva de IRPS: {pct(m.taxaEfectiva)} do salário. Se também recebe subsídio de alimentação ou de transporte, até 43 000 Kz
           de cada um não paga imposto e o líquido sobe.
         </p>
-        <div><Link href={`/irps?base=${v}`} className={pillPrimary}>Calcular com os meus subsídios</Link></div>
+        <div><Link href={`/irps/calculadora?base=${v}`} className={pillPrimary}>Calcular com os meus subsídios</Link></div>
       </section>
 
       <ConviteRecibo partilharHref={`/partilhar?base=${v}&seguinte=/irps/verificar-recibo`} />

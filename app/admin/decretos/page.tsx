@@ -51,7 +51,7 @@ export default async function Decretos({ searchParams }: { searchParams: Promise
               const v = emVigor(g.id);
               const d = diplomas?.find((x) => x.id === v?.diploma_id);
               return (
-                <div key={g.id} className="flex flex-col gap-0.5 rounded-[14px] bg-bg p-4">
+                <div key={g.id} className="flex flex-col gap-0.5 rounded-[4px] bg-bg p-4">
                   <span className="text-sm text-muted">{g.nome}</span>
                   <span className="num text-xl font-semibold">{v ? formatKz(Number(v.valor)) : "Sem valor"}</span>
                   {d && <span className="text-xs text-muted">{d.numero} · desde {dataCurta(v!.valido_desde)}</span>}
@@ -64,7 +64,7 @@ export default async function Decretos({ searchParams }: { searchParams: Promise
 
         <Bloco titulo="Registar novo ajuste geral">
           <AjusteForm accao={novoAjuste} grupos={(grupos ?? []).map((g) => ({ id: g.id, nome: g.nome, actual: emVigor(g.id) ? Number(emVigor(g.id)!.valor) : null }))} />
-          <p className="m-0 mt-4 rounded-[12px] bg-bg px-4 py-3 text-sm text-muted">
+          <p className="m-0 mt-4 rounded-[4px] bg-bg px-4 py-3 text-sm text-muted">
             Um decreto que crie carreiras ou categorias novas, ou mude os índices, precisa de carregar a tabela completa. Envie o link do decreto ao Claude para a carregar.
           </p>
         </Bloco>
@@ -74,7 +74,7 @@ export default async function Decretos({ searchParams }: { searchParams: Promise
             {(diplomas ?? []).map((d) => {
               const cs = (comps ?? []).filter((c) => c.diploma_id === d.id);
               return (
-                <li key={d.id} className="rounded-[14px] bg-bg p-4">
+                <li key={d.id} className="rounded-[4px] bg-bg p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong className="font-semibold">{d.numero}</strong>
                     <Selo texto={d.tipo === "ajuste_geral" ? "Ajuste geral" : d.tipo === "ajuste_sectorial" ? "Ajuste sectorial" : d.tipo === "estrutura" ? "Estrutura" : "Outro"} cor="bg-accent-soft text-accent" />

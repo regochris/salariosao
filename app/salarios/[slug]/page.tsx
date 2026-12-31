@@ -56,10 +56,10 @@ export default async function ProfissaoPage({ params }: Params) {
           <span className="num text-[40px] leading-[44px] font-semibold tracking-[-0.8px] md:text-5xl md:leading-[52px]">{formatKz(p?.mediana)}</span>
         </div>
         <div className="flex flex-[2_1_320px] flex-col justify-center gap-2.5">
-          <div aria-hidden className="relative h-3.5 rounded-full bg-surface-2">
+          <div aria-hidden className="relative h-3.5 rounded-[2px] bg-surface-2">
             {temIntervalo && (
               <>
-                <div className="absolute inset-y-0 rounded-full bg-primary/35" style={{ left: `${pos(p!.p25!)}%`, width: `${pos(p!.p75!) - pos(p!.p25!)}%` }} />
+                <div className="absolute inset-y-0 rounded-[2px] bg-primary/35" style={{ left: `${pos(p!.p25!)}%`, width: `${pos(p!.p75!) - pos(p!.p25!)}%` }} />
                 <div className="absolute -top-0.5 size-[18px] -translate-x-1/2 rounded-full border-[3px] border-surface bg-primary" style={{ left: `${pos(p!.mediana!)}%` }} />
               </>
             )}
@@ -78,7 +78,7 @@ export default async function ProfissaoPage({ params }: Params) {
       </section>
 
       {liquido && (
-        <Link href={`/irps?base=${Math.round(p!.mediana!)}`} className="card flex flex-wrap items-center justify-between gap-3 rounded-tile border border-line px-6 py-5 text-ink">
+        <Link href={`/irps/calculadora?base=${Math.round(p!.mediana!)}`} className="card flex flex-wrap items-center justify-between gap-3 rounded-tile border border-line px-6 py-5 text-ink">
           <span className="flex flex-col">
             <span className="text-sm text-muted">Líquido estimado em 2027, com o novo IRPS</span>
             <span className="num text-[22px] font-semibold">{formatKz(liquido.a2027.liquido)} <span className="text-[15px] font-normal text-muted">por mês, a partir da mediana, sem subsídios</span></span>
@@ -91,7 +91,7 @@ export default async function ProfissaoPage({ params }: Params) {
         <section className="flex min-w-0 flex-[1_1_280px] flex-col gap-4 rounded-tile bg-surface p-6">
           <h2 className={h2}>Público vs privado</h2>
           {d.referencia && (
-            <div className="flex flex-col gap-1 rounded-[14px] bg-bg p-4 text-[15px]">
+            <div className="flex flex-col gap-1 rounded-[4px] bg-bg p-4 text-[15px]">
               <span className="text-sm text-muted">Tabela oficial da função pública ({d.referencia.tabelas})</span>
               <span className="num font-semibold">{formatKz(d.referencia.minimo)} a {formatKz(d.referencia.maximo)}</span>
               <span className="text-xs text-muted">Vencimento base, da categoria inicial ao topo da carreira.</span>
@@ -130,7 +130,7 @@ export default async function ProfissaoPage({ params }: Params) {
                   <tr key={r.provincia}>
                     <td className="border-b border-line px-5 py-3">
                       {r.provincia}
-                      {r.n < MINIMO_RESPOSTAS && <span className="ml-2 rounded-md border border-warning px-2 py-0.5 text-xs font-medium text-warning">Poucos dados</span>}
+                      {r.n < MINIMO_RESPOSTAS && <span className="ml-2 rounded-[2px] border border-warning px-2 py-0.5 text-xs font-medium text-warning">Poucos dados</span>}
                     </td>
                     <td className="border-b border-line px-5 py-3 text-right font-semibold">{formatKz(r.mediana)}</td>
                     <td className="border-b border-line px-5 py-3 text-right text-muted">{r.n}</td>

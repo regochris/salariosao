@@ -39,7 +39,7 @@ export default async function Catalogo({ searchParams }: { searchParams: Promise
       <div role="tablist" className="mb-5 flex gap-2 overflow-x-auto pb-1">
         {ABAS.map((a) => (
           <Link key={a.t} href={`/admin/catalogo?t=${a.t}`} role="tab" aria-selected={a.t === aba} className={`plain ${a.t === aba ? btnPrimario : btnQuieto}`}>
-            {a.nome}{a.t === "sugestoes" && (nSug ?? 0) > 0 && <span className="num ml-1.5 rounded-full bg-warning px-1.5 text-xs text-white">{nSug}</span>}
+            {a.nome}{a.t === "sugestoes" && (nSug ?? 0) > 0 && <span className="num ml-1.5 rounded-[2px] bg-warning px-1.5 text-xs text-white">{nSug}</span>}
           </Link>
         ))}
       </div>
@@ -110,7 +110,7 @@ async function Sugestoes({ voltar, areas, ramos, niveis }: { voltar: string; are
             <span className="text-sm text-muted">· {g.vezes > 1 ? `${g.vezes} pessoas` : "1 pessoa"} · desde {dataCurta(g.primeira)}</span>
           </div>
           <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_1fr_auto]">
-            <form action={resolverSugestao} className="flex flex-wrap items-end gap-2 rounded-[14px] bg-bg p-3">
+            <form action={resolverSugestao} className="flex flex-wrap items-end gap-2 rounded-[4px] bg-bg p-3">
               <Escondidos voltar={voltar} id={g.id} accao="aprovar" />
               <label className="flex min-w-[160px] flex-1 flex-col gap-1">
                 <span className={rotulo}>Adicionar como novo</span>
@@ -127,7 +127,7 @@ async function Sugestoes({ voltar, areas, ramos, niveis }: { voltar: string; are
               )}
               <button className={btnPrimario}>Aprovar</button>
             </form>
-            <form action={resolverSugestao} className="flex flex-wrap items-end gap-2 rounded-[14px] bg-bg p-3">
+            <form action={resolverSugestao} className="flex flex-wrap items-end gap-2 rounded-[4px] bg-bg p-3">
               <Escondidos voltar={voltar} id={g.id} accao="juntar" />
               <label className="flex min-w-[160px] flex-1 flex-col gap-1">
                 <span className={rotulo}>Ou juntar a um existente</span>

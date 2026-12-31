@@ -20,8 +20,9 @@ export function SimuladorSubsidio() {
     <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
       <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()} aria-label="Dados do subsídio">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="base" className={label}>Salário base mensal (bruto)</label>
+          <label htmlFor="base" className={label}>Salário base mensal</label>
           <CampoDinheiro id="base" valor={base} onValor={setBase} grande placeholder="Ex.: 300 000" />
+          <span className="text-xs leading-4 text-muted">O valor que consta no contrato, antes dos descontos.</span>
         </div>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
           <input type="checkbox" checked={mesmoValor} onChange={(e) => setMesmoValor(e.target.checked)} className="size-5 accent-[var(--primary)]" />

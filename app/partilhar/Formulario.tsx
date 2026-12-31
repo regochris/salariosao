@@ -223,7 +223,7 @@ export function Formulario({ catalogo, autorId, inicial = {}, seguinte }: { cata
   if (feito) {
     return (
       <div className="flex flex-col items-center gap-3 pt-16 text-center">
-        <div className="flex size-[72px] items-center justify-center rounded-full bg-primary-soft text-primary">
+        <div className="flex size-[72px] items-center justify-center rounded-[2px] bg-primary-soft text-primary">
           <svg aria-hidden width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
         </div>
         <h1 className="m-0 mt-2 text-[32px] leading-9 font-bold tracking-[-0.6px]">Obrigado.</h1>
@@ -257,7 +257,7 @@ export function Formulario({ catalogo, autorId, inicial = {}, seguinte }: { cata
           <span className="num">Passo {passo} de {TOTAL}</span>
         </div>
         <div aria-hidden className="grid grid-cols-6 gap-1">
-          {Array.from({ length: TOTAL }, (_, n) => <div key={n} className={`h-1 rounded-full ${n < passo ? "bg-primary" : "bg-surface-2"}`} />)}
+          {Array.from({ length: TOTAL }, (_, n) => <div key={n} className={`h-1 rounded-[2px] ${n < passo ? "bg-primary" : "bg-surface-2"}`} />)}
         </div>
       </div>
 
@@ -322,7 +322,7 @@ export function Formulario({ catalogo, autorId, inicial = {}, seguinte }: { cata
               </Campo>
             )}
             {posicao && (
-              <p className="num m-0 rounded-[14px] bg-accent-soft px-4 py-3 text-[15px]">
+              <p className="num m-0 rounded-[4px] bg-accent-soft px-4 py-3 text-[15px]">
                 Vencimento base na tabela oficial: <strong className="font-semibold">{formatKz(posicao.vencimento_base)}</strong>
               </p>
             )}
@@ -385,7 +385,7 @@ export function Formulario({ catalogo, autorId, inicial = {}, seguinte }: { cata
         </Campo>
         <Campo id="ano" nome="Ano a que se refere"><Opcoes id="ano" opcoes={[[2026, "2026"], [2025, "2025"]]} /></Campo>
         {incentivosCD && (
-          <div className="flex flex-col gap-1 rounded-[14px] bg-accent-soft p-4">
+          <div className="flex flex-col gap-1 rounded-[4px] bg-accent-soft p-4">
             <p className="m-0 text-[15px] font-semibold">Incentivos do município {municipioSel?.nome} (tipo {municipioSel?.classe})</p>
             <p className="m-0 text-[13px] leading-[18px] text-muted">Decreto Presidencial n.º 67/23: {PCT_DP_67_23}% do salário base. Marque os que recebe.</p>
             {([["isolamento", "Subsídio de isolamento", ""], ["renda", "Subsídio de renda de casa", "Para quem não vivia nesta localidade antes de ser colocado."]] as const).map(([k, n, nota]) => (
@@ -429,9 +429,9 @@ export function Formulario({ catalogo, autorId, inicial = {}, seguinte }: { cata
         </div>
       </div>
 
-      {erro && <p role="alert" className="m-0 rounded-[12px] bg-surface px-4 py-3 text-[15px] text-error">{erro}</p>}
+      {erro && <p role="alert" className="m-0 rounded-[4px] bg-surface px-4 py-3 text-[15px] text-error">{erro}</p>}
 
-      <p className="m-0 flex gap-2 rounded-[14px] bg-surface px-3.5 py-3 text-[13px] leading-[18px] text-muted">
+      <p className="m-0 flex gap-2 rounded-[4px] bg-surface px-3.5 py-3 text-[13px] leading-[18px] text-muted">
         <ShieldIcon size={18} className="shrink-0 text-primary" />
         Partilha anónima. Nunca mostramos respostas individuais.
       </p>

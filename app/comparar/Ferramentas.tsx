@@ -137,13 +137,13 @@ function Regua({ q, valor, rotuloValor }: { q: Quantis; valor: number; rotuloVal
   const x = (v: number) => ((v - min) / (max - min)) * 100;
   return (
     <div className="flex flex-col gap-2 pt-7">
-      <div className="relative h-4 rounded-full bg-surface-2">
-        <div className="absolute inset-y-0 rounded-full bg-primary/20" style={{ left: `${x(q.p10)}%`, width: `${x(q.p90) - x(q.p10)}%` }} />
-        <div className="absolute inset-y-0 rounded-full bg-primary/45" style={{ left: `${x(q.p25)}%`, width: `${x(q.p75) - x(q.p25)}%` }} />
+      <div className="relative h-4 rounded-[2px] bg-surface-2">
+        <div className="absolute inset-y-0 rounded-[2px] bg-primary/20" style={{ left: `${x(q.p10)}%`, width: `${x(q.p90) - x(q.p10)}%` }} />
+        <div className="absolute inset-y-0 rounded-[2px] bg-primary/45" style={{ left: `${x(q.p25)}%`, width: `${x(q.p75) - x(q.p25)}%` }} />
         <div className="absolute inset-y-[-3px] w-0.5 bg-primary" style={{ left: `${x(q.p50)}%` }} aria-hidden />
         <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${x(valor)}%` }}>
           <span className="block size-5 rounded-full border-[3px] border-surface bg-ink" />
-          <span className="num absolute bottom-6 left-1/2 -translate-x-1/2 rounded-md bg-ink px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-bg">{rotuloValor}</span>
+          <span className="num absolute bottom-6 left-1/2 -translate-x-1/2 rounded-[2px] bg-ink px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-bg">{rotuloValor}</span>
         </div>
       </div>
       <div className="num grid grid-cols-3 text-xs text-muted">
@@ -158,7 +158,7 @@ function Regua({ q, valor, rotuloValor }: { q: Quantis; valor: number; rotuloVal
 
 function SemDados({ cargo, n, referencia }: { cargo: string; n: number; referencia: Estatisticas["referencia"] }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[14px] bg-bg p-4">
+    <div className="flex flex-col gap-3 rounded-[4px] bg-bg p-4">
       <p className="m-0 font-semibold">Ainda não há dados suficientes para «{cargo}».</p>
       <p className="m-0 text-[15px] text-muted">
         Mostramos o mercado a partir de {MINIMO_RESPOSTAS} partilhas aprovadas{n > 0 ? ` (há ${n} até agora)` : ""}. Assim ninguém pode ser identificado.
@@ -217,7 +217,7 @@ function Mercado({ minha, minimo, irProposta }: { minha: MinhaPartilha; minimo?:
       </div>
 
       {!minha.slug ? (
-        <p className="m-0 rounded-[14px] bg-bg p-4 text-[15px]">O cargo que escreveu ainda está a ser associado ao catálogo pela nossa equipa. Assim que estiver, a comparação aparece aqui.</p>
+        <p className="m-0 rounded-[4px] bg-bg p-4 text-[15px]">O cargo que escreveu ainda está a ser associado ao catálogo pela nossa equipa. Assim que estiver, a comparação aparece aqui.</p>
       ) : erro ? (
         <p role="alert" className="m-0 text-[15px] text-error">{erro}</p>
       ) : !res ? (
@@ -244,7 +244,7 @@ function Mercado({ minha, minimo, irProposta }: { minha: MinhaPartilha; minimo?:
       )}
 
       {minimo && (
-        <p className="num m-0 rounded-[12px] bg-bg px-4 py-3 text-sm">
+        <p className="num m-0 rounded-[4px] bg-bg px-4 py-3 text-sm">
           O seu salário equivale a <strong>{(minha.salario / minimo.valor).toLocaleString("pt-AO", { maximumFractionDigits: 1 })}×</strong> o salário mínimo nacional ({formatKz(minimo.valor)}).
         </p>
       )}
@@ -330,7 +330,7 @@ function Proposta({ minha, cargos, provincias }: { minha: MinhaPartilha; cargos:
             </div>
             <div className="flex flex-col gap-1.5">
               <span className={label}>O seu salário actual</span>
-              <span className="num flex h-11 items-center rounded-[10px] bg-bg px-3 text-muted">{formatKz(actual)}</span>
+              <span className="num flex h-11 items-center rounded-[2px] bg-bg px-3 text-muted">{formatKz(actual)}</span>
             </div>
           </div>
           <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
@@ -364,7 +364,7 @@ function Proposta({ minha, cargos, provincias }: { minha: MinhaPartilha; cargos:
                 </p>
               </div>
               <Regua q={res.q} valor={res.proposta} rotuloValor={`Proposta: ${formatKz(res.proposta)}`} />
-              <div className="flex flex-col gap-1 rounded-[14px] bg-bg p-4">
+              <div className="flex flex-col gap-1 rounded-[4px] bg-bg p-4">
                 <span className="text-sm text-muted">{res.proposta < alvo ? "Valor a pedir" : "Pode aceitar este valor"}</span>
                 <strong className="num text-2xl">{formatKz(alvo)}</strong>
                 {res.proposta < alvo && <span className="num text-sm text-muted">Mais {formatKz(alvo - res.proposta)} por mês, cerca de {formatKz((alvo - res.proposta) * 14)} por ano (com 13.º mês e subsídio de férias).</span>}
@@ -392,7 +392,7 @@ function Proposta({ minha, cargos, provincias }: { minha: MinhaPartilha; cargos:
 
               <div className="flex flex-col gap-2">
                 <strong className="text-[15px]">Texto para responder à empresa</strong>
-                <p className="m-0 rounded-[14px] bg-bg p-4 text-[15px] leading-6">{guiao}</p>
+                <p className="m-0 rounded-[4px] bg-bg p-4 text-[15px] leading-6">{guiao}</p>
                 <button type="button" className={`${pillQuiet} self-start`}
                   onClick={() => navigator.clipboard?.writeText(guiao).then(() => setCopiado(true), () => setCopiado(false))}>
                   {copiado ? "Copiado ✓" : "Copiar texto"}
@@ -477,9 +477,9 @@ function Poder({ minha, minhas, ipc, minimos }: { minha: MinhaPartilha; minhas: 
                 {agora < equivalente ? ` Faltam-lhe ${formatKz(equivalente - agora)} por mês.` : ` Está ${formatKz(agora - equivalente)} acima disso.`}
               </p>
               <div className="num grid grid-cols-3 gap-2 text-sm">
-                <div className="rounded-[12px] bg-bg p-3"><span className="block text-xs text-muted">Aumento recebido</span><strong>{pct(agora / antes - 1)}</strong></div>
-                <div className="rounded-[12px] bg-bg p-3"><span className="block text-xs text-muted">Inflação</span><strong>{pct(inflacao)}</strong></div>
-                <div className="rounded-[12px] bg-bg p-3"><span className="block text-xs text-muted">Ganho real</span><strong className={real >= 0 ? "text-success" : "text-error"}>{pct(real)}</strong></div>
+                <div className="rounded-[4px] bg-bg p-3"><span className="block text-xs text-muted">Aumento recebido</span><strong>{pct(agora / antes - 1)}</strong></div>
+                <div className="rounded-[4px] bg-bg p-3"><span className="block text-xs text-muted">Inflação</span><strong>{pct(inflacao)}</strong></div>
+                <div className="rounded-[4px] bg-bg p-3"><span className="block text-xs text-muted">Ganho real</span><strong className={real >= 0 ? "text-success" : "text-error"}>{pct(real)}</strong></div>
               </div>
               {minimoAntes && minimo && minimoAntes.valor !== minimo.valor && (
                 <p className="num m-0 text-sm text-muted">
@@ -504,7 +504,7 @@ function Poder({ minha, minhas, ipc, minimos }: { minha: MinhaPartilha; minhas: 
         </div>
         <div className="flex h-32 items-end gap-[3px]" role="img" aria-label={`Inflação homóloga: ${ultimo.var_homologa}% em ${nomeMes(ultimo.mes)}`}>
           {ultimos.map((p) => (
-            <div key={p.mes} title={`${nomeMes(p.mes)}: ${p.var_homologa}%`} className="flex-1 rounded-t-[3px] bg-accent" style={{ height: `${((p.var_homologa ?? 0) / maxH) * 100}%` }} />
+            <div key={p.mes} title={`${nomeMes(p.mes)}: ${p.var_homologa}%`} className="flex-1 rounded-t-[1px] bg-accent" style={{ height: `${((p.var_homologa ?? 0) / maxH) * 100}%` }} />
           ))}
         </div>
         <div className="flex justify-between text-xs text-muted"><span>{ultimos[0] && nomeMes(ultimos[0].mes)}</span><span>{nomeMes(ultimo.mes)}: <strong className="text-ink">{ultimo.var_homologa}%</strong></span></div>

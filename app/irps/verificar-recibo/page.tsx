@@ -72,7 +72,7 @@ export default async function VerificarRecibo() {
         </Bloqueio>
       ) : u.tipo === "estudante" && !partilhou ? (
         <Bloqueio titulo="Disponível para quem trabalha." texto="A verificação do recibo é para quem recebe salário e o partilha de forma anónima.">
-          <Link href="/irps" className={pillQuiet}>Calcular o salário líquido</Link>
+          <Link href="/irps/calculadora" className={pillQuiet}>Calcular o salário líquido</Link>
         </Bloqueio>
       ) : (
         <Verificador baseInicial={baseInicial} />

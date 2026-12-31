@@ -36,7 +36,7 @@ export default async function Inicio() {
 
       {/* Tiles */}
       <section className="grid grid-cols-1 gap-3 p-3 lg:grid-cols-2">
-        <Link href="/irps" className="card flex flex-col gap-6 rounded-tile bg-primary-soft px-5 py-11 text-ink no-underline md:flex-row md:items-center md:justify-between md:px-12 lg:col-span-2">
+        <Link href="/irps/calculadora" className="card flex flex-col gap-6 rounded-tile bg-primary-soft px-5 py-11 text-ink no-underline md:flex-row md:items-center md:justify-between md:px-12 lg:col-span-2">
           <div className="flex flex-col gap-2 text-center md:text-left">
             <span className="text-[15px] font-semibold text-primary">Novo · Lei n.º 12/26</span>
             <h3 className="m-0 font-serif text-[44px] leading-[0.98] font-normal md:text-[64px]">O IRPS chegou.<br /><i>Quanto recebe agora?</i></h3>
@@ -55,9 +55,9 @@ export default async function Inicio() {
           <span className="text-primary">Comparar ›</span>
           <div aria-hidden className="mt-auto flex w-full max-w-[320px] flex-col gap-4 rounded-tile bg-bg p-6 text-left text-[15px]">
             <span className="text-sm text-muted">O seu salário face ao mercado</span>
-            <div className="relative h-4 rounded-full bg-surface-2">
-              <div className="absolute inset-y-0 left-[12%] w-[76%] rounded-full bg-primary/20" />
-              <div className="absolute inset-y-0 left-[30%] w-[40%] rounded-full bg-primary/45" />
+            <div className="relative h-4 rounded-[2px] bg-surface-2">
+              <div className="absolute inset-y-0 left-[12%] w-[76%] rounded-[2px] bg-primary/20" />
+              <div className="absolute inset-y-0 left-[30%] w-[40%] rounded-[2px] bg-primary/45" />
               <span className="absolute top-1/2 left-[62%] block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-bg bg-ink" />
             </div>
             <div className="flex justify-between text-xs text-muted"><span>Abaixo</span><span>Na média</span><span>Acima</span></div>

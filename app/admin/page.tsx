@@ -60,8 +60,8 @@ export default async function VisaoGeral() {
 
       {(r.sugestoes > 0 || r.mensagens > 0) && (
         <div className="mt-3 flex flex-wrap gap-3">
-          {r.sugestoes > 0 && <Link href="/admin/catalogo?t=sugestoes" className="card rounded-[14px] bg-warning/10 px-4 py-3 text-ink no-underline">{r.sugestoes} sugestão(ões) de catálogo por rever ›</Link>}
-          {r.mensagens > 0 && <Link href="/admin/mensagens" className="card rounded-[14px] bg-primary-soft px-4 py-3 text-ink no-underline">{r.mensagens} mensagem(ns) por ler ›</Link>}
+          {r.sugestoes > 0 && <Link href="/admin/catalogo?t=sugestoes" className="card rounded-[4px] bg-warning/10 px-4 py-3 text-ink no-underline">{r.sugestoes} sugestão(ões) de catálogo por rever ›</Link>}
+          {r.mensagens > 0 && <Link href="/admin/mensagens" className="card rounded-[4px] bg-primary-soft px-4 py-3 text-ink no-underline">{r.mensagens} mensagem(ns) por ler ›</Link>}
         </div>
       )}
 
@@ -69,7 +69,7 @@ export default async function VisaoGeral() {
         <Bloco titulo="Partilhas nos últimos 30 dias">
           <div className="flex h-40 items-end gap-[3px]" role="img" aria-label="Partilhas por dia nos últimos 30 dias">
             {dias.map((d) => (
-              <div key={d.dia} title={`${d.dia}: ${d.n}`} className="flex-1 rounded-t-[3px] bg-primary" style={{ height: `${Math.max(2, (d.n / maxDia) * 100)}%`, opacity: d.n ? 1 : 0.2 }} />
+              <div key={d.dia} title={`${d.dia}: ${d.n}`} className="flex-1 rounded-t-[1px] bg-primary" style={{ height: `${Math.max(2, (d.n / maxDia) * 100)}%`, opacity: d.n ? 1 : 0.2 }} />
             ))}
           </div>
           <div className="mt-2 flex justify-between text-xs text-muted"><span>{dataCurta(dias[0].dia)}</span><span>Hoje</span></div>
@@ -88,7 +88,7 @@ export default async function VisaoGeral() {
               {r.por_provincia.slice(0, 10).map((p) => (
                 <li key={p.nome} className="flex flex-col gap-1 text-sm">
                   <span className="flex justify-between"><span>{p.nome}</span><span className="num text-muted">{p.n}</span></span>
-                  <span className="h-1.5 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full bg-primary" style={{ width: `${(p.n / maxProv) * 100}%` }} /></span>
+                  <span className="h-1.5 overflow-hidden rounded-[2px] bg-surface-2"><span className="block h-full rounded-[2px] bg-primary" style={{ width: `${(p.n / maxProv) * 100}%` }} /></span>
                 </li>
               ))}
             </ul>

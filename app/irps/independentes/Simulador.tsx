@@ -65,13 +65,13 @@ export function SimuladorIndependente() {
           </div>
         )}
         {tem && r.impostoTabela > 0 && (
-          <p className="m-0 rounded-[14px] bg-primary-soft px-4 py-3 text-[15px] leading-[22px]">
+          <p className="m-0 rounded-[4px] bg-primary-soft px-4 py-3 text-[15px] leading-[22px]">
             Pode pagar {formatKz(r.impostoTabela)} em 6 prestações mensais sem juros, a primeira até ao último dia útil de Março (art. 57.º).
             Por mês, guarde cerca de {formatKz(Math.round(r.impostoTabela / 12))} ao longo do ano.
           </p>
         )}
         {tem && r.acimaLimite && (
-          <p role="alert" className="m-0 rounded-[14px] border border-warning/50 px-4 py-3 text-[15px] leading-[22px]">
+          <p role="alert" className="m-0 rounded-[4px] border border-warning/50 px-4 py-3 text-[15px] leading-[22px]">
             Acima de {formatKz(LIMITE_SEM_CONTABILIDADE)} por ano deixa de poder usar o regime sem contabilidade (art. 27.º). Este cálculo
             deixa de servir: fale com um contabilista.
           </p>

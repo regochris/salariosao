@@ -58,7 +58,7 @@ export function Verificador({ baseInicial }: { baseInicial?: number }) {
     <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
       <form className="flex flex-col gap-4" onSubmit={verificar} noValidate aria-label="Valores do recibo">
         <strong className="text-[17px] font-semibold">Copie os valores do seu recibo</strong>
-        {campo("base", "Salário base", base, setBase)}
+        {campo("base", "Salário base", base, setBase, "O valor do contrato, antes dos descontos.")}
         <div className="grid grid-cols-2 gap-3">
           {campo("alimentacao", "Subsídio de alimentação", alimentacao, setAlimentacao)}
           {campo("transporte", "Subsídio de transporte", transporte, setTransporte)}
@@ -119,7 +119,7 @@ export function Verificador({ baseInicial }: { baseInicial?: number }) {
             {r.estado === "a_mais" && (
               <div className="flex flex-col gap-2 rounded-tile border border-line p-5">
                 <strong className="font-semibold">Mensagem para os recursos humanos</strong>
-                <pre className="m-0 max-h-[240px] overflow-auto rounded-[12px] bg-surface p-4 font-sans text-[14px] leading-[20px] whitespace-pre-wrap">{textoRh(r)}</pre>
+                <pre className="m-0 max-h-[240px] overflow-auto rounded-[4px] bg-surface p-4 font-sans text-[14px] leading-[20px] whitespace-pre-wrap">{textoRh(r)}</pre>
                 <div><button type="button" onClick={copiar} className={pillQuiet}>{copiado ? "Mensagem copiada" : "Copiar mensagem"}</button></div>
               </div>
             )}

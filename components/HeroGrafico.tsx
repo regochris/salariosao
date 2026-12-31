@@ -16,7 +16,7 @@ export function HeroGrafico({ className = "mt-12 md:mt-16", legenda = true }: { 
           return (
             <div
               key={i}
-              className={`hero-barra flex-1 rounded-t-[4px] ${cor}`}
+              className={`hero-barra flex-1 rounded-t-[1px] ${cor}`}
               style={{ height: `${h}%`, animationDelay: `${i * 70}ms, ${1200 + ((i * 37) % 9) * 180}ms` }}
             />
           );

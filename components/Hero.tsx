@@ -45,14 +45,14 @@ export function Hero() {
       </svg>
 
       {/* Cartão lateral esquerdo */}
-      <div className="flutuar vidro absolute top-[300px] left-[5%] hidden w-[200px] -rotate-3 rounded-[22px] p-5 text-left lg:block xl:left-[8%]">
-        <span className="mb-4 flex size-8 items-center justify-center rounded-full bg-surface text-ink"><ShieldIcon size={16} /></span>
+      <div className="flutuar vidro absolute top-[300px] left-[5%] hidden w-[200px] -rotate-3 rounded-[4px] p-5 text-left lg:block xl:left-[8%]">
+        <span className="mb-4 flex size-8 items-center justify-center rounded-[2px] bg-surface text-ink"><ShieldIcon size={16} /></span>
         <p className="m-0 text-[17px] leading-[22px] font-medium">Partilhe em 3 minutos.</p>
         <p className="m-0 mt-2 text-[13px] leading-[18px] text-muted">Anónimo. Nunca ligado ao seu nome.</p>
       </div>
 
       {/* Cartão lateral direito */}
-      <div className="flutuar-2 vidro absolute top-[330px] right-[5%] hidden w-[210px] rotate-3 rounded-[22px] p-5 text-left lg:block xl:right-[8%]">
+      <div className="flutuar-2 vidro absolute top-[330px] right-[5%] hidden w-[210px] rotate-3 rounded-[4px] p-5 text-left lg:block xl:right-[8%]">
         <span className="mb-4 flex gap-1.5">
           <span className="rounded-pill bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">Público</span>
           <span className="rounded-pill bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary">Privado</span>
@@ -76,7 +76,7 @@ export function Hero() {
             Partilhar o meu salário <Seta />
           </Link>
           <Link href="/metodologia" className="btn inline-flex h-12 items-center gap-2.5 rounded-pill border border-line bg-bg px-5 text-[15px] font-medium text-ink hover:bg-surface hover:text-ink">
-            <span className="flex size-6 items-center justify-center rounded-full bg-ink text-bg">
+            <span className="flex size-6 items-center justify-center rounded-[2px] bg-ink text-bg">
               <svg aria-hidden width="10" height="10" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" /></svg>
             </span>
             Como funciona
@@ -88,9 +88,9 @@ export function Hero() {
       <div className="relative mx-auto mt-14 max-w-[720px] pb-16 md:mt-20 md:pb-24">
         <HeroGrafico className="pt-10" legenda={false} />
 
-        <div className="flutuar vidro absolute top-0 left-0 hidden w-[190px] -rotate-2 rounded-[18px] p-3.5 text-left sm:block md:-left-6">
+        <div className="flutuar vidro absolute top-0 left-0 hidden w-[190px] -rotate-2 rounded-[4px] p-3.5 text-left sm:block md:-left-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-[10px] bg-primary-soft text-primary">
+            <span className="flex size-8 items-center justify-center rounded-[2px] bg-primary-soft text-primary">
               <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6" /></svg>
             </span>
             <span className="flex flex-col">
@@ -100,9 +100,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="flutuar-2 vidro absolute top-16 right-0 hidden w-[200px] rotate-2 rounded-[18px] p-3.5 text-left sm:block md:-right-6">
+        <div className="flutuar-2 vidro absolute top-16 right-0 hidden w-[200px] rotate-2 rounded-[4px] p-3.5 text-left sm:block md:-right-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-[10px] bg-accent-soft text-accent">
+            <span className="flex size-8 items-center justify-center rounded-[2px] bg-accent-soft text-accent">
               <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h10M4 17h6" /></svg>
             </span>
             <span className="flex flex-col">
@@ -112,9 +112,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="flutuar vidro absolute bottom-2 left-1/2 hidden w-[210px] -translate-x-1/2 rounded-[18px] p-3.5 text-left sm:block md:bottom-6">
+        <div className="flutuar vidro absolute bottom-2 left-1/2 hidden w-[210px] -translate-x-1/2 rounded-[4px] p-3.5 text-left sm:block md:bottom-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-[10px] bg-surface text-ink">
+            <span className="flex size-8 items-center justify-center rounded-[2px] bg-surface text-ink">
               <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1" /></svg>
             </span>
             <span className="flex flex-col">

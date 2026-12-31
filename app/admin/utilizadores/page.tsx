@@ -22,7 +22,7 @@ export default async function Utilizadores({ searchParams }: { searchParams: Pro
       <Cabecalho titulo="Utilizadores" sub="Contas registadas. Os emails só aparecem aqui, nunca junto das partilhas." />
       <Aviso ok={sp.ok} erro={sp.erro ?? error?.message} />
       {admins < 2 && !sp.q && (
-        <p className="m-0 mb-4 rounded-[12px] bg-warning/10 px-4 py-3 text-sm text-warning">
+        <p className="m-0 mb-4 rounded-[4px] bg-warning/10 px-4 py-3 text-sm text-warning">
           Há só {admins} administrador. Recomenda-se pelo menos 2: peça à outra pessoa que crie conta e confirme o email, e depois torne-a administradora aqui.
         </p>
       )}

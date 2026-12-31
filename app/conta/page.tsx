@@ -24,8 +24,8 @@ export default async function Conta({ searchParams }: { searchParams: Promise<{ 
 
   return (
     <div className="mx-auto flex max-w-[720px] flex-col gap-6 px-5 pt-10 pb-20 md:pt-16">
-      {confirmado && <p role="status" className="m-0 rounded-[14px] bg-primary-soft px-4 py-3 text-[15px]">Email confirmado. A sua conta está activa.</p>}
-      {enviado && <p role="status" className="m-0 rounded-[14px] bg-primary-soft px-4 py-3 text-[15px]">Obrigado! A sua partilha foi recebida.</p>}
+      {confirmado && <p role="status" className="m-0 rounded-[4px] bg-primary-soft px-4 py-3 text-[15px]">Email confirmado. A sua conta está activa.</p>}
+      {enviado && <p role="status" className="m-0 rounded-[4px] bg-primary-soft px-4 py-3 text-[15px]">Obrigado! A sua partilha foi recebida.</p>}
 
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>

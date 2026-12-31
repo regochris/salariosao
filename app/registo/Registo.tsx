@@ -50,7 +50,7 @@ export function Registo({ inicial, seguinte }: { inicial: Perfil; seguinte?: str
   if (estado === "enviado") {
     return (
       <div className="flex flex-col items-center gap-3 pt-10 text-center">
-        <div className="flex size-[72px] items-center justify-center rounded-full bg-primary-soft text-primary">
+        <div className="flex size-[72px] items-center justify-center rounded-[2px] bg-primary-soft text-primary">
           <svg aria-hidden width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
         </div>
         <h1 className="m-0 mt-2 text-[32px] leading-9 font-bold tracking-[-0.6px]">Confirme o seu email.</h1>
@@ -96,7 +96,7 @@ export function Registo({ inicial, seguinte }: { inicial: Perfil; seguinte?: str
         <input id="r-pw" name="password" type="password" required minLength={8} autoComplete="new-password" placeholder="Mínimo 8 caracteres" className={`${field} h-12`} />
       </div>
 
-      {erro && <p role="alert" className="m-0 rounded-[12px] bg-surface px-4 py-3 text-[15px] text-error">{erro}</p>}
+      {erro && <p role="alert" className="m-0 rounded-[4px] bg-surface px-4 py-3 text-[15px] text-error">{erro}</p>}
 
       <button type="submit" disabled={estado === "a_enviar"} className={`${pillPrimary} h-[50px] disabled:opacity-50`}>
         {estado === "a_enviar" ? "A criar conta…" : perfil === "trabalhador" ? "Criar conta e partilhar" : "Criar conta"}

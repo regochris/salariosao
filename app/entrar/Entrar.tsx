@@ -56,7 +56,7 @@ export function Entrar() {
           <p className="m-0 text-[17px] text-muted">Indique o email da sua conta.</p>
         </div>
         {enviado ? (
-          <p role="status" className="rounded-[14px] bg-primary-soft px-4 py-3 text-center text-[15px]">
+          <p role="status" className="rounded-[4px] bg-primary-soft px-4 py-3 text-center text-[15px]">
             Se existir uma conta com este email, vai receber um link para definir uma nova palavra-passe.
           </p>
         ) : (
@@ -96,7 +96,7 @@ export function Entrar() {
         <input id="e-pw" name="password" type="password" required autoComplete="current-password" className={`${field} h-12`} />
       </div>
 
-      {erro && <p role="alert" className="m-0 rounded-[12px] bg-surface px-4 py-3 text-[15px] text-error">{erro}</p>}
+      {erro && <p role="alert" className="m-0 rounded-[4px] bg-surface px-4 py-3 text-[15px] text-error">{erro}</p>}
 
       <button type="submit" disabled={aEnviar} className={`${pillPrimary} h-[50px] disabled:opacity-50`}>{aEnviar ? "A entrar…" : "Entrar"}</button>
 

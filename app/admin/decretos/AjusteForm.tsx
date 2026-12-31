@@ -27,13 +27,13 @@ export function AjusteForm({ grupos, accao }: { grupos: Grupo[]; accao: (f: Form
       </div>
       <label className="flex flex-col gap-1"><span className={rotulo}>Notas</span><input name="notas" placeholder="Ex.: aumento de 10% em todos os grupos" className={campo} /></label>
 
-      <div className="flex flex-wrap items-end gap-2 rounded-[14px] bg-bg p-3">
+      <div className="flex flex-wrap items-end gap-2 rounded-[4px] bg-bg p-3">
         <label className="flex w-40 flex-col gap-1"><span className={rotulo}>Aumento igual para todos</span><input value={pct} onChange={(e) => setPct(e.target.value)} inputMode="decimal" placeholder="Ex.: 10" className={campo} /></label>
         <button type="button" onClick={aplicar} className={btnQuieto}>Calcular valores</button>
         <span className="text-xs text-muted">Ou escreva o valor do índice 100 de cada grupo, como vem no decreto.</span>
       </div>
 
-      <div className="overflow-x-auto rounded-[14px] border border-line bg-bg">
+      <div className="overflow-x-auto rounded-[4px] border border-line bg-bg">
         <table className="num w-full min-w-[560px] border-collapse text-sm">
           <thead><tr className="text-left text-xs text-muted">
             <th className="border-b border-line px-3 py-2 font-semibold">Grupo de pessoal</th>

@@ -108,9 +108,9 @@ export function RankingGrafico({ dados = [] }: { dados?: Ranking[] }) {
 
 function Barra({ pct, cor, visivel, atraso }: { pct: number; cor: string; visivel: boolean; atraso: number }) {
   return (
-    <div className="h-2.5 overflow-hidden rounded-full bg-surface-2">
+    <div className="h-2.5 overflow-hidden rounded-[2px] bg-surface-2">
       <div
-        className={`barra h-full rounded-full ${cor}`}
+        className={`barra h-full rounded-[2px] ${cor}`}
         style={{ width: visivel ? `${Math.max(3, pct)}%` : "0%", transitionDelay: `${atraso}ms` }}
       />
     </div>

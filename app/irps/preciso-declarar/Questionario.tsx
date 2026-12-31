@@ -76,7 +76,7 @@ export function Questionario() {
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
         <legend className="mb-3 text-[19px] font-semibold">Que rendimentos teve em 2027? Marque todos.</legend>
         {opcoes.map((o) => (
-          <label key={o.id} className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 text-[15px] leading-[22px] ${tem(o.id) ? "border-primary bg-primary-soft" : "border-line bg-bg hover:bg-surface"}`}>
+          <label key={o.id} className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-[4px] border px-4 py-3 text-[15px] leading-[22px] ${tem(o.id) ? "border-primary bg-primary-soft" : "border-line bg-bg hover:bg-surface"}`}>
             <input type="checkbox" checked={tem(o.id)} onChange={() => alternar(o.id)} className="mt-0.5 size-5 shrink-0 accent-[var(--primary)]" />
             <span>{o.nome}{"nota" in o && <span className="block text-[13px] text-muted">{o.nota}</span>}</span>
           </label>
@@ -105,12 +105,12 @@ export function Questionario() {
                 </p>
               )}
               {tem("venda") && (
-                <p className="m-0 mt-2 rounded-[12px] bg-surface px-4 py-3 text-[15px] leading-[22px] text-ink">
+                <p className="m-0 mt-2 rounded-[4px] bg-surface px-4 py-3 text-[15px] leading-[22px] text-ink">
                   Mesmo que esteja dispensado, tem de comunicar a venda de imóveis, acções ou outros valores, com as datas e os valores de compra e venda (art. 51.º, n.º 2).
                 </p>
               )}
               {tem("capitais") && (
-                <p className="m-0 mt-2 rounded-[12px] bg-surface px-4 py-3 text-[15px] leading-[22px] text-ink">
+                <p className="m-0 mt-2 rounded-[4px] bg-surface px-4 py-3 text-[15px] leading-[22px] text-ink">
                   Juros e dividendos já pagam 10% retidos pelo banco ou pela empresa, a título definitivo (art. 38.º, n.º 9). Pode juntá-los à declaração se lhe for favorável (art. 5.º, n.º 3).
                 </p>
               )}

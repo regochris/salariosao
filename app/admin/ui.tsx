@@ -14,14 +14,14 @@ export function Cabecalho({ titulo, sub, children }: { titulo: string; sub?: str
 export function Aviso({ ok, erro }: { ok?: string; erro?: string }) {
   if (!ok && !erro) return null;
   return (
-    <p role={erro ? "alert" : "status"} className={`m-0 mb-5 rounded-[12px] px-4 py-3 text-[15px] ${erro ? "bg-error/10 text-error" : "bg-success/10 text-success"}`}>
+    <p role={erro ? "alert" : "status"} className={`m-0 mb-5 rounded-[4px] px-4 py-3 text-[15px] ${erro ? "bg-error/10 text-error" : "bg-success/10 text-success"}`}>
       {erro ?? ok}
     </p>
   );
 }
 
 export function Selo({ texto, cor }: { texto: string; cor: string }) {
-  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs leading-[18px] font-semibold whitespace-nowrap ${cor}`}>{texto}</span>;
+  return <span className={`inline-flex rounded-[2px] px-2.5 py-0.5 text-xs leading-[18px] font-semibold whitespace-nowrap ${cor}`}>{texto}</span>;
 }
 
 export function Bloco({ titulo, children, accao }: { titulo?: string; children: React.ReactNode; accao?: React.ReactNode }) {
@@ -38,9 +38,9 @@ export function Bloco({ titulo, children, accao }: { titulo?: string; children: 
   );
 }
 
-export const btn = "btn inline-flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium whitespace-nowrap";
+export const btn = "btn inline-flex h-9 items-center justify-center rounded-[2px] px-4 text-sm font-medium whitespace-nowrap";
 export const btnPrimario = `${btn} bg-button text-on-button hover:bg-button-hover`;
 export const btnQuieto = `${btn} border border-input bg-bg text-ink hover:bg-surface`;
 export const btnPerigo = `${btn} border border-error bg-bg text-error hover:bg-error/10`;
-export const campo = "h-10 w-full rounded-[10px] border border-input bg-bg px-3 text-[15px] text-ink outline-none transition-colors hover:border-ink focus:border-primary focus:ring-2 focus:ring-primary/25";
+export const campo = "h-10 w-full rounded-[2px] border border-input bg-bg px-3 text-[15px] text-ink outline-none transition-colors hover:border-ink focus:border-primary focus:ring-2 focus:ring-primary/25";
 export const rotulo = "text-[13px] font-semibold";

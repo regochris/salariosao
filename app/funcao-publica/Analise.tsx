@@ -167,11 +167,11 @@ function Simulador({ carreiras, provincias, municipios, incentivos }: { carreira
         <div className="flex flex-col gap-4 border-t border-line pt-4">
           {actual && (
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-[14px] bg-bg p-4">
+              <div className="rounded-[4px] bg-bg p-4">
                 <span className="block text-sm text-muted">Hoje ganha</span>
                 <strong className="num text-[22px]">{formatKz(actual.vencimento_base)}</strong>
               </div>
-              <div className="rounded-[14px] bg-bg p-4">
+              <div className="rounded-[4px] bg-bg p-4">
                 <span className="block text-sm text-muted">Na próxima categoria</span>
                 {seguinte ? (
                   <>
@@ -180,7 +180,7 @@ function Simulador({ carreiras, provincias, municipios, incentivos }: { carreira
                   </>
                 ) : <strong className="text-[17px]">Já está no topo</strong>}
               </div>
-              <div className="rounded-[14px] bg-bg p-4">
+              <div className="rounded-[4px] bg-bg p-4">
                 <span className="block text-sm text-muted">No topo da carreira</span>
                 <strong className="num text-[22px]">{formatKz(c.topo)}</strong>
                 {c.topo > actual.vencimento_base && <span className="block text-xs text-muted">+{pct(c.topo / actual.vencimento_base - 1)} face a hoje · faltam {c.degraus.length - 1 - i} degrau(s)</span>}
@@ -190,7 +190,7 @@ function Simulador({ carreiras, provincias, municipios, incentivos }: { carreira
 
           {actual && mun && (
             comIncentivos ? (
-              <div className="flex flex-col gap-2 rounded-[14px] bg-accent-soft p-4">
+              <div className="flex flex-col gap-2 rounded-[4px] bg-accent-soft p-4">
                 <strong className="text-[15px]">{mun.nome} é um município do tipo {mun.classe}: tem direito a incentivos</strong>
                 <div className="num flex justify-between text-[15px]"><span>Subsídio de isolamento ({incentivos.isolamento}%)</span><span>+{formatKz(extraIsol)}</span></div>
                 <label className="flex items-center justify-between gap-3 text-[15px]">
@@ -202,7 +202,7 @@ function Simulador({ carreiras, provincias, municipios, incentivos }: { carreira
                 {incentivos.diploma && <span className="text-xs text-muted">{incentivos.diploma}. A lista de municípios elegíveis é aprovada todos os anos.</span>}
               </div>
             ) : (
-              <p className="m-0 rounded-[14px] bg-bg px-4 py-3 text-sm text-muted">{mun.nome} é do tipo {mun.classe ?? "—"}. Os incentivos de isolamento e renda de casa aplicam-se só aos municípios dos tipos C e D.</p>
+              <p className="m-0 rounded-[4px] bg-bg px-4 py-3 text-sm text-muted">{mun.nome} é do tipo {mun.classe ?? "—"}. Os incentivos de isolamento e renda de casa aplicam-se só aos municípios dos tipos C e D.</p>
             )
           )}
 
@@ -213,12 +213,12 @@ function Simulador({ carreiras, provincias, municipios, incentivos }: { carreira
                 const eu = d.posicao_id === actual?.posicao_id;
                 return (
                   <li key={d.posicao_id}>
-                    <button type="button" onClick={() => setPosicao(d.posicao_id)} className={`flex w-full flex-col gap-1 rounded-[10px] px-3 py-2 text-left transition-colors ${eu ? "bg-primary-soft" : "hover:bg-bg"}`}>
+                    <button type="button" onClick={() => setPosicao(d.posicao_id)} className={`flex w-full flex-col gap-1 rounded-[2px] px-3 py-2 text-left transition-colors ${eu ? "bg-primary-soft" : "hover:bg-bg"}`}>
                       <span className="flex justify-between gap-3 text-sm">
                         <span className={eu ? "font-semibold text-primary" : ""}>{eu ? "● " : ""}{nomeDegrau(d)}</span>
                         <span className="num shrink-0 font-semibold">{formatKz(d.vencimento_base)}</span>
                       </span>
-                      <span className="h-1.5 overflow-hidden rounded-full bg-surface-2"><span className={`block h-full rounded-full ${eu ? "bg-primary" : "bg-accent/60"}`} style={{ width: `${(d.vencimento_base / c.topo) * 100}%` }} /></span>
+                      <span className="h-1.5 overflow-hidden rounded-[2px] bg-surface-2"><span className={`block h-full rounded-[2px] ${eu ? "bg-primary" : "bg-accent/60"}`} style={{ width: `${(d.vencimento_base / c.topo) * 100}%` }} /></span>
                     </button>
                   </li>
                 );
@@ -257,14 +257,14 @@ function Comparar({ carreiras }: { carreiras: Carreira[] }) {
             {escolhidas.map((c, k) => (
               <div key={c.id} className="flex flex-col gap-1.5">
                 <span className="flex justify-between gap-2 text-sm"><strong>{c.nome}</strong><span className="text-muted">{c.degraus.length} categorias</span></span>
-                <div className="relative h-3 rounded-full bg-surface-2" role="img" aria-label={`${c.nome}: de ${formatKz(c.entrada)} a ${formatKz(c.topo)}`}>
-                  <div className={`absolute inset-y-0 rounded-full ${cores[k]}`} style={{ left: `${(c.entrada / maximo) * 100}%`, width: `${Math.max(1, ((c.topo - c.entrada) / maximo) * 100)}%` }} />
+                <div className="relative h-3 rounded-[2px] bg-surface-2" role="img" aria-label={`${c.nome}: de ${formatKz(c.entrada)} a ${formatKz(c.topo)}`}>
+                  <div className={`absolute inset-y-0 rounded-[2px] ${cores[k]}`} style={{ left: `${(c.entrada / maximo) * 100}%`, width: `${Math.max(1, ((c.topo - c.entrada) / maximo) * 100)}%` }} />
                 </div>
                 <span className="num flex justify-between text-xs text-muted"><span>{formatKz(c.entrada)}</span><span>{formatKz(c.topo)}</span></span>
               </div>
             ))}
           </div>
-          <div className="overflow-x-auto rounded-[14px] bg-bg">
+          <div className="overflow-x-auto rounded-[4px] bg-bg">
             <table className="num w-full min-w-[480px] border-collapse text-sm">
               <thead><tr className="text-left text-xs text-muted">
                 <th scope="col" className="border-b border-line px-4 py-2.5 font-semibold">Carreira</th>
@@ -333,7 +333,7 @@ function Ranking({ carreiras }: { carreiras: Carreira[] }) {
               <span><span className="num mr-2 inline-block w-9 text-muted">{pos}.º</span>{c.nome}</span>
               <strong className="num shrink-0">{cr.mostrar(c)}</strong>
             </span>
-            <span className="ml-11 h-1.5 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full bg-accent" style={{ width: `${(cr.valor(c) / max) * 100}%` }} /></span>
+            <span className="ml-11 h-1.5 overflow-hidden rounded-[2px] bg-surface-2"><span className="block h-full rounded-[2px] bg-accent" style={{ width: `${(cr.valor(c) / max) * 100}%` }} /></span>
           </li>
         ))}
       </ol>

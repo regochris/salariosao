@@ -11,7 +11,7 @@ const links = [
   { href: "/salarios", label: "Salários" },
   { href: "/funcao-publica", label: "Função pública" },
   { href: "/comparar", label: "Comparar" },
-  { href: "/irps", label: "IRPS 2027" },
+  { href: "/irps", label: "IRPS" },
 ];
 
 export function Header() {
@@ -47,7 +47,7 @@ export function Header() {
         </nav>
 
         <div className="col-start-3 flex items-center gap-2 justify-self-end">
-          <Link href="/salarios" aria-label="Pesquisar salários" className="plain flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface">
+          <Link href="/salarios" aria-label="Pesquisar salários" className="plain flex size-11 items-center justify-center rounded-[2px] text-ink transition-colors hover:bg-surface">
             <SearchIcon size={18} />
           </Link>
           <Link href={comSessao ? "/conta" : "/entrar"} className="plain hidden h-10 items-center px-3 text-[15px] text-ink hover:text-primary md:flex">

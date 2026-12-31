@@ -28,8 +28,9 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
     <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
       <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()} aria-label="Dados do salário">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="base" className={label}>Salário base mensal (bruto)</label>
+          <label htmlFor="base" className={label}>Salário base mensal</label>
           <CampoDinheiro id="base" valor={base} onValor={setBase} grande placeholder="Ex.: 300 000" />
+          <span className="text-xs leading-4 text-muted">O valor que consta no contrato, antes dos descontos do INSS e do IRPS.</span>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
@@ -68,9 +69,9 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
           )}
           {tem && (
             <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[13px] text-muted">
-              <div className="rounded-[12px] bg-bg p-3"><span className="num block text-[17px] font-semibold text-ink">{formatKz(m.imposto)}</span>IRPS</div>
-              <div className="rounded-[12px] bg-bg p-3"><span className="num block text-[17px] font-semibold text-ink">{m.isentoDeficiencia ? "Isento" : `${m.escalao}.º`}</span>Escalão</div>
-              <div className="rounded-[12px] bg-bg p-3"><span className="num block text-[17px] font-semibold text-ink">{pct(m.taxaEfectiva)}</span>Taxa efectiva</div>
+              <div className="rounded-[4px] bg-bg p-3"><span className="num block text-[17px] font-semibold text-ink">{formatKz(m.imposto)}</span>IRPS</div>
+              <div className="rounded-[4px] bg-bg p-3"><span className="num block text-[17px] font-semibold text-ink">{m.isentoDeficiencia ? "Isento" : `${m.escalao}.º`}</span>Escalão</div>
+              <div className="rounded-[4px] bg-bg p-3"><span className="num block text-[17px] font-semibold text-ink">{pct(m.taxaEfectiva)}</span>Taxa efectiva</div>
             </div>
           )}
         </div>

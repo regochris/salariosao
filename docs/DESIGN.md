@@ -1,6 +1,6 @@
 # SaláriosAO — Design System
 
-Direção: **minimalismo de produto premium** (inspirado na linguagem visual da Apple, adaptado à marca SaláriosAO, sem copiar marca, imagens ou textos). Muito espaço em branco, títulos grandes e centrados, blocos de largura total que alternam fundo claro, cinzento e preto, botões em pílula. Os números são o "produto" em destaque.
+Direção: **minimalismo de produto premium** (inspirado na linguagem visual da Apple, adaptado à marca SaláriosAO, sem copiar marca, imagens ou textos). Muito espaço em branco, títulos grandes e centrados, blocos de largura total que alternam fundo claro, cinzento e preto, cantos quase rectos (2 a 4 px). Os números são o "produto" em destaque.
 
 Princípios:
 1. **Números primeiro.** O salário é sempre o maior elemento do ecrã.
@@ -72,18 +72,18 @@ Linhas de texto com 60 a 75 caracteres (`max-width: 68ch`).
 
 ## 4. Forma e profundidade
 
-- Raios: `--r-sm: 6px` (etiquetas, inputs), `--r-lg: 18px` (tiles e cartões), `--r-pill: 980px` (botões e pesquisa).
+- Raios quase rectos, para marcar a diferença face aos sites muito arredondados: `--radius-pill: 2px` (botões, inputs, etiquetas), `--radius-tile: 4px` (tiles e cartões). Só os pontos de dados dos gráficos (legendas e marcadores) continuam redondos. Nunca usar raios grandes nem botões em pílula.
 - Sem sombras nos cartões: separam-se pela cor de fundo (branco / `#F5F5F7` / preto). Tiles com 12 px de intervalo entre si.
 
 ## 5. Componentes
 
 **Botões** (altura 44 px, para o dedo no telemóvel)
-- *Primário*: pílula, fundo `--primary`, texto `--on-primary`, 15 px / 500.
-- *Secundário*: pílula com contorno `--primary`, texto `--primary` ("Saiba mais").
+- *Primário*: rectangular (raio 2 px), fundo `--primary`, texto `--on-primary`, 15 px / 500.
+- *Secundário*: rectangular com contorno `--primary`, texto `--primary` ("Saiba mais").
 - *Ligação de ação*: texto `--primary` com " ›" no fim ("Partilhar o meu salário ›").
 - Estados: hover `--button-hover` (primário), fundo `--primary-soft` (contorno), fundo `--surface` (discreto); ao clicar, encolhe 2%; foco com anel de 2 px `--primary` e 2 px de espaço; desativado com 40% de opacidade e sem cursor.
 
-**Inputs**: altura 44 px, borda `--input-border` (escurece no hover, azul com anel no foco), raio `--r-sm`, etiqueta sempre visível por cima (nunca só placeholder). Erro: borda e texto `--error`, com a mensagem por baixo. O campo de valor tem seletor Kz/USD colado à direita.
+**Inputs**: altura 44 px, borda `--input-border` (escurece no hover, azul com anel no foco), raio de 2 px, etiqueta sempre visível por cima (nunca só placeholder). Erro: borda e texto `--error`, com a mensagem por baixo. O campo de valor tem seletor Kz/USD colado à direita.
 
 **Cartão salarial** (o componente central)
 - Cargo (h3) e etiqueta Público/Privado.
@@ -106,7 +106,7 @@ Linhas de texto com 60 a 75 caracteres (`max-width: 68ch`).
 
 **Gráficos**: barras horizontais (mais legíveis no telemóvel) com valores escritos na barra, sem legenda separada quando bastam 2 cores. Os eixos usam `--border` e o texto `--text-muted`.
 
-**Hero editorial:** menu em pílula com borda ao centro e botão escuro "Partilhar salário ↗" à direita; título serifado; botão escuro (`--text` como fundo) + botão de contorno com ícone de play; gráfico de salários ao centro com cartões de vidro (`.vidro`: fundo translúcido, desfoque, sombra suave — a única excepção à regra "sem sombras"); cartões laterais ligados por linhas finas, selo circular a girar e notas nos cantos (só a partir de 1024 px). Animações suaves, desligadas com "reduzir movimento".
+**Hero editorial:** menu com borda ao centro e botão escuro "Partilhar salário ↗" à direita; título serifado; botão escuro (`--text` como fundo) + botão de contorno com ícone de play; gráfico de salários ao centro com cartões de vidro (`.vidro`: fundo translúcido, desfoque, sombra suave — a única excepção à regra "sem sombras"); cartões laterais ligados por linhas finas, selo circular a girar e notas nos cantos (só a partir de 1024 px). Animações suaves, desligadas com "reduzir movimento".
 
 ## 6. Imagem e ícones
 
@@ -133,7 +133,7 @@ Direto, português de Angola, sem jargão. Termos a usar: "salário base", "subs
   --font:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --fs-hero:4rem; --fs-display:3rem; --fs-h3:2.5rem; --fs-lead:1.5rem;
   --fs-body:1.0625rem; --fs-small:.875rem; --fs-micro:.75rem;
-  --r-sm:6px; --r-lg:18px; --r-pill:980px;
+  --r-sm:2px; --r-lg:4px; --r-pill:2px;
 }
 /* modo escuro e blocos .ink */
 @media (prefers-color-scheme: dark) { :root { /* mesmos valores do bloco .ink */ } }

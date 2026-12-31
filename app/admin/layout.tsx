@@ -24,15 +24,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="flex items-center justify-between gap-2 px-3 md:pb-4">
           <Link href="/" className="plain flex items-center gap-2 text-ink no-underline">
             <Logo tamanho={28} />
-            <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold tracking-[0.4px] text-bg">ADMIN</span>
+            <span className="rounded-[2px] bg-ink px-2 py-0.5 text-[11px] font-semibold tracking-[0.4px] text-bg">ADMIN</span>
           </Link>
           <Link href="/" className="text-sm md:hidden">Ver site ›</Link>
         </div>
         <AdminNav contagens={{ pendentes: p.count ?? 0, sugestoes: s.count ?? 0, mensagens: m.count ?? 0 }} />
         <div className="mt-auto hidden flex-col gap-2 md:flex">
           <Link href="/" className="px-3 text-sm">← Voltar ao site</Link>
-          <div className="flex items-center gap-2.5 rounded-xl bg-bg p-3">
-            <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary">{iniciais}</span>
+          <div className="flex items-center gap-2.5 rounded-[4px] bg-bg p-3">
+            <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[2px] bg-primary-soft text-sm font-semibold text-primary">{iniciais}</span>
             <span className="flex min-w-0 flex-col leading-[18px]">
               <strong className="truncate text-sm font-semibold">{u.email}</strong>
               <span className="text-xs text-muted">Administrador</span>

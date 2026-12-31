@@ -300,9 +300,20 @@ export type ResultadoVerificacao = {
 
 const perto = (a: number, b: number) => Math.abs(a - b) <= Math.max(150, Math.abs(b) * 0.01);
 
-export function verificarRecibo(r: Recibo): ResultadoVerificacao {
-  const mes = calcularMes(r, 2027);
-  const sub = r.subsidio && r.subsidio > 0 ? calcularSubsidio(r.subsidio, r.base, r) : null;
+/** IRT de 2026 sobre um subsídio de Natal ou férias: somado ao salário do mês e tributado pela tabela. */
+function subsidioIrt2026(subsidio: number, mes: Remuneracao) {
+  const m = calcularMes(mes, 2026);
+  const inss = subsidio * TAXA_INSS_TRABALHADOR;
+  const imposto = aplicarTabela(TABELA_IRT_2026, m.colectavel + subsidio - inss) - m.imposto;
+  return { subsidio, inss, imposto };
+}
+
+/** Compara o recibo com a lei em vigor no mês a que respeita: IRT até Dezembro de 2026, IRPS desde Janeiro de 2027. */
+export function verificarRecibo(r: Recibo, ano: 2026 | 2027 = 2027): ResultadoVerificacao {
+  const mes = calcularMes(r, ano);
+  const sub = r.subsidio && r.subsidio > 0
+    ? (ano === 2027 ? calcularSubsidio(r.subsidio, r.base, r) : subsidioIrt2026(r.subsidio, r))
+    : null;
   const esperadoImposto = mes.imposto + (sub?.imposto ?? 0);
   const esperadoInss = mes.inss + (sub?.inss ?? 0);
   const retidoImposto = r0(pos(r.impostoRetido));
@@ -312,7 +323,18 @@ export function verificarRecibo(r: Recibo): ResultadoVerificacao {
   const estado = perto(retidoImposto, esperadoImposto) ? "certo" : diferencaImposto > 0 ? "a_mais" : "a_menos";
 
   const problemas: Problema[] = [];
-  if (estado !== "certo") {
+  if (estado !== "certo" && ano === 2026) {
+    const semNaoSujeicao = aplicarTabela(TABELA_IRT_2026, mes.bruto - mes.inss) + (sub?.imposto ?? 0);
+    if (mes.naoSujeito > 0 && perto(retidoImposto, semNaoSujeicao)) {
+      problemas.push({
+        codigo: "subsidios_tributados",
+        titulo: "Os subsídios de alimentação e transporte foram tributados por inteiro",
+        texto: `Em 2026, até 30 000 Kz por mês de cada um destes subsídios não pagava IRT. Neste recibo, ${mes.naoSujeito.toLocaleString("pt-AO")} Kz deviam ter ficado de fora.`,
+        artigo: "Código do IRT (Lei n.º 14/25)",
+      });
+    }
+  }
+  if (estado !== "certo" && ano === 2027) {
     // Hipóteses de erro mais comuns, testadas contra o valor retido.
     const m26 = calcularMes(r, 2026);
     const irt = sub ? aplicarTabela(TABELA_IRT_2026, m26.colectavel + sub.subsidio * (1 - TAXA_INSS_TRABALHADOR)) : m26.imposto;
@@ -333,7 +355,8 @@ export function verificarRecibo(r: Recibo): ResultadoVerificacao {
         artigo: "Lei n.º 12/26, art. 18.º, n.º 1, al. e) e f)",
       });
     }
-    if (sub && perto(retidoImposto, mes.imposto + sub.impostoPelaTabela)) {
+    const pelaTabela = r.subsidio && r.subsidio > 0 ? calcularSubsidio(r.subsidio, r.base, r).impostoPelaTabela : null;
+    if (pelaTabela != null && perto(retidoImposto, mes.imposto + pelaTabela)) {
       problemas.push({
         codigo: "subsidio_pela_tabela",
         titulo: "O subsídio de Natal ou de férias foi tributado pela tabela",
@@ -361,7 +384,7 @@ export function verificarRecibo(r: Recibo): ResultadoVerificacao {
   }
 
   return {
-    esperado: { inss: r0(esperadoInss), imposto: r0(esperadoImposto), impostoSalario: mes.imposto, impostoSubsidio: sub?.imposto ?? 0, liquido: r0(mes.bruto + (sub?.subsidio ?? 0) - esperadoInss - esperadoImposto) },
+    esperado: { inss: r0(esperadoInss), imposto: r0(esperadoImposto), impostoSalario: mes.imposto, impostoSubsidio: r0(sub?.imposto ?? 0), liquido: r0(mes.bruto + (sub?.subsidio ?? 0) - esperadoInss - esperadoImposto) },
     retido: { inss: retidoInss, imposto: retidoImposto },
     diferencaImposto: r0(diferencaImposto),
     diferencaInss: r0(diferencaInss),

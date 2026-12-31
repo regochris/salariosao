@@ -18,13 +18,15 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
   const brutoIni = baseIni + (inicial.alimentacao ?? 0) + (inicial.transporte ?? 0) + (inicial.outros ?? 0);
   const [base, setBase] = useState(baseIni);
   const [bruto, setBruto] = useState(brutoIni > baseIni ? brutoIni : 0);
+  // Quem só recebe o salário base confirma-o aqui, em vez de repetir o valor no campo do bruto.
+  const [soBase, setSoBase] = useState(false);
   const [alim, setAlim] = useState<Subsidio>({ recebe: Boolean(inicial.alimentacao), valor: inicial.alimentacao ?? 0 });
   const [transp, setTransp] = useState<Subsidio>({ recebe: Boolean(inicial.transporte), valor: inicial.transporte ?? 0 });
   const [deficiencia, setDeficiencia] = useState(false);
   const [detalhe, setDetalhe] = useState(false);
 
   // Diferença entre o bruto e o base = tudo o que não é salário base (subsídios, prémios, complementos).
-  const temBruto = bruto > 0;
+  const temBruto = !soBase && bruto > 0;
   const erroBruto = temBruto && base > 0 && bruto < base;
   const diferenca = temBruto && !erroBruto ? bruto - base : 0;
 
@@ -49,7 +51,7 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
 
   const c = compararAnos({ base, alimentacao, transporte, outros }, { deficiencia });
   const piorCaso = estimado ? compararAnos({ base, outros: diferenca }, { deficiencia }).a2027.liquido : null;
-  const tem = base > 0 && !erroBruto;
+  const tem = base > 0 && !erroBruto && (temBruto || soBase);
   const m = c.a2027;
 
   // Para a partilha só seguem os valores que a pessoa escreveu, nunca as estimativas.
@@ -81,15 +83,19 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
           <span className="text-xs leading-4 text-muted">O valor que consta no contrato, antes dos descontos do INSS e do IRPS.</span>
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="bruto" className={label}>Salário bruto total <span className="font-normal text-muted">(opcional)</span></label>
-          <CampoDinheiro id="bruto" valor={bruto} onValor={setBruto} placeholder="Base + subsídios, antes dos descontos" />
+          <label htmlFor="bruto" className={label}>Salário bruto total</label>
+          {!soBase && <CampoDinheiro id="bruto" valor={bruto} onValor={setBruto} placeholder="Base + subsídios, antes dos descontos" />}
           <span id="ajuda-bruto" aria-live="polite" className={`text-xs leading-4 ${erroBruto ? "text-error" : "text-muted"}`}>
             {erroBruto
               ? "O bruto não pode ser menor do que o salário base."
               : diferenca > 0
                 ? `Diferença de ${formatKz(diferenca)} por mês em subsídios e outros valores.`
-                : "Se só recebe o salário base, deixe vazio."}
+                : soBase ? "Bruto igual ao salário base." : "No recibo pode aparecer como «ilíquido» ou «total de abonos»."}
           </span>
+          <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
+            <input type="checkbox" checked={soBase} onChange={(e) => setSoBase(e.target.checked)} className="size-5 accent-[var(--primary)]" />
+            Só recebo o salário base, sem subsídios
+          </label>
         </div>
 
         {diferenca > 0 && (
@@ -203,7 +209,7 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
             </div>
           </div>
         )}
-        {!tem && <p className="m-0 text-[15px] text-muted">Escreva o salário base para ver o resultado. Os subsídios são opcionais.</p>}
+        {!tem && <p className="m-0 text-[15px] text-muted">{base > 0 && !erroBruto ? "Escreva agora o salário bruto total, ou marque que só recebe o salário base." : "Escreva o salário base e o salário bruto total para ver o resultado."}</p>}
       </div>
     </section>
   );

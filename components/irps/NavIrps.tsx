@@ -18,8 +18,8 @@ export function NavIrps() {
   // Na página de entrada do IRPS as ferramentas já aparecem em destaque.
   if (caminho === "/irps") return null;
   return (
-    <nav aria-label="Ferramentas do IRPS" className="border-b border-line">
-      <div className="mx-auto flex max-w-[1024px] gap-1.5 overflow-x-auto px-5 py-2.5 md:px-8">
+    <nav aria-label="Ferramentas do IRPS" className="border-b border-line bg-bg">
+      <div className="mx-auto flex max-w-[1024px] gap-6 overflow-x-auto px-5 md:px-8">
         {itens.map((i) => {
           const activo = i.href === "/irps/calculadora" ? caminho.startsWith("/irps/calculadora") || caminho.startsWith("/irps/salario") : caminho.startsWith(i.href);
           return (
@@ -27,7 +27,7 @@ export function NavIrps() {
               key={i.href}
               href={i.href}
               aria-current={activo ? "page" : undefined}
-              className={`plain flex h-9 shrink-0 items-center rounded-pill px-3.5 text-[15px] whitespace-nowrap text-ink transition-colors ${activo ? "bg-ink font-medium text-bg hover:text-bg" : "bg-surface hover:bg-surface-2"}`}
+              className={`plain -mb-px flex h-12 shrink-0 items-center border-b-2 text-[15px] whitespace-nowrap transition-colors ${activo ? "border-primary font-semibold text-ink hover:text-ink" : "border-transparent text-muted hover:text-ink"}`}
             >
               {i.nome}
             </Link>

@@ -24,13 +24,13 @@ export function Header() {
     return () => data.subscription.unsubscribe();
   }, []);
   return (
-    <header className="sticky top-0 z-20 bg-bg/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto grid min-h-16 max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-8">
         <Link href="/" aria-label="Wiva, página inicial" className="plain justify-self-start text-ink">
           <Logo tamanho={32} />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-0.5 rounded-pill border border-line bg-bg p-1 md:flex">
+        <nav aria-label="Principal" className="hidden h-16 items-stretch gap-7 md:flex">
           {links.map((l) => {
             const activo = path.startsWith(l.href);
             return (
@@ -38,7 +38,7 @@ export function Header() {
                 key={l.href}
                 href={l.href}
                 aria-current={activo ? "page" : undefined}
-                className={`plain flex h-9 items-center rounded-pill px-4 text-[15px] text-ink transition-colors hover:bg-surface ${activo ? "bg-surface font-medium" : ""}`}
+                className={`plain -mb-px flex items-center border-b-2 text-[15px] transition-colors ${activo ? "border-ink font-medium text-ink hover:text-ink" : "border-transparent text-muted hover:border-line hover:text-ink"}`}
               >
                 {l.label}
               </Link>

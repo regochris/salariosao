@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// A calculadora de líquido foi substituída pelas ferramentas de comparação.
+// A calculadora passou para a secção do IRPS 2027.
 export default function CalculadoraPage() {
-  redirect("/comparar");
+  redirect("/irps");
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SectorBar } from "@/components/SectorBar";
 import { dadosProfissao } from "@/lib/consultas";
 import { formatKz, MINIMO_RESPOSTAS } from "@/lib/format";
+import { compararAnos } from "@/lib/impostos";
 import { utilizadorAtual, supabaseServer } from "@/lib/supabase/server";
 import { h2, pillPrimary } from "@/lib/ui";
 
@@ -40,6 +41,7 @@ export default async function ProfissaoPage({ params }: Params) {
   const temIntervalo = p && p.minimo != null && p.maximo != null && p.p25 != null && p.p75 != null && p.mediana != null && p.maximo > p.minimo;
   const pos = (v: number) => (temIntervalo ? ((v - p!.minimo!) / (p!.maximo! - p!.minimo!)) * 100 : 0);
   const max = Math.max(d.publico ?? 0, d.privado ?? 0, d.referencia?.maximo ?? 0) || null;
+  const liquido = p?.mediana && d.n >= MINIMO_RESPOSTAS ? compararAnos({ base: p.mediana }) : null;
 
   return (
     <div className="mx-auto flex max-w-[1184px] flex-col gap-6 px-4 pt-8 pb-16 md:px-8">
@@ -74,6 +76,16 @@ export default async function ProfissaoPage({ params }: Params) {
             : `Ainda ${d.n === 0 ? "sem partilhas" : `só ${d.n} partilha(s)`}. Os valores aparecem a partir de ${MINIMO_RESPOSTAS}.`}
         </p>
       </section>
+
+      {liquido && (
+        <Link href={`/irps?base=${Math.round(p!.mediana!)}`} className="card flex flex-wrap items-center justify-between gap-3 rounded-tile border border-line px-6 py-5 text-ink">
+          <span className="flex flex-col">
+            <span className="text-sm text-muted">Líquido estimado em 2027, com o novo IRPS</span>
+            <span className="num text-[22px] font-semibold">{formatKz(liquido.a2027.liquido)} <span className="text-[15px] font-normal text-muted">por mês, a partir da mediana, sem subsídios</span></span>
+          </span>
+          <span className="text-primary">{liquido.diferencaMes > 0 ? `+ ${formatKz(liquido.diferencaMes)} face a 2026 · ` : ""}Calcular o meu ›</span>
+        </Link>
+      )}
 
       <div className="flex flex-wrap gap-6">
         <section className="flex min-w-0 flex-[1_1_280px] flex-col gap-4 rounded-tile bg-surface p-6">

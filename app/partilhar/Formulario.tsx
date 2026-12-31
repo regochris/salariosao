@@ -101,7 +101,9 @@ function Opcoes({ id, opcoes, required = true }: { id: string; opcoes: (string |
   );
 }
 
-export function Formulario({ catalogo, autorId }: { catalogo: Catalogo; autorId: string }) {
+export type Inicial = { base?: number; alimentacao?: number; transporte?: number };
+
+export function Formulario({ catalogo, autorId, inicial = {}, seguinte }: { catalogo: Catalogo; autorId: string; inicial?: Inicial; seguinte?: string }) {
   const [passo, setPasso] = useState(1);
   const [sector, setSector] = useState<"publico" | "privado">("privado");
   const [tabelaId, setTabelaId] = useState<number | null>(null);
@@ -226,7 +228,11 @@ export function Formulario({ catalogo, autorId }: { catalogo: Catalogo; autorId:
         </div>
         <h1 className="m-0 mt-2 text-[32px] leading-9 font-bold tracking-[-0.6px]">Obrigado.</h1>
         <p className="m-0 max-w-[32ch] text-[17px] text-muted">A sua partilha foi recebida e ajuda milhares de pessoas a negociar melhor.</p>
-        <Link href="/salarios" className={`${pillPrimary} mt-4 h-12 px-7`}>Ver salários</Link>
+        {seguinte ? (
+          <Link href={seguinte} className={`${pillPrimary} mt-4 h-12 px-7`}>{seguinte.startsWith("/irps/verificar-recibo") ? "Verificar o meu recibo" : "Continuar"}</Link>
+        ) : (
+          <Link href="/salarios" className={`${pillPrimary} mt-4 h-12 px-7`}>Ver salários</Link>
+        )}
         <Link href="/conta" className="flex min-h-11 items-center">Ver as minhas partilhas ›</Link>
       </div>
     );
@@ -239,7 +245,8 @@ export function Formulario({ catalogo, autorId }: { catalogo: Catalogo; autorId:
       {nome}
     </button>
   );
-  const dinheiro = (id: string, ph = "Kz") => <Dinheiro id={id} placeholder={ph} />;
+  const valorPreenchido: Record<string, number | undefined> = { "sb-alimentacao": inicial.alimentacao, "sb-transporte": inicial.transporte };
+  const dinheiro = (id: string, ph = "Kz") => <Dinheiro id={id} placeholder={ph} valorInicial={valorPreenchido[id] ? agrupar(String(valorPreenchido[id])) : ""} />;
   const municipiosDaProvincia = catalogo.municipios.filter((m) => m.provincia_id === provinciaId);
 
   return (
@@ -366,7 +373,7 @@ export function Formulario({ catalogo, autorId }: { catalogo: Catalogo; autorId:
           <Dinheiro
             key={posicao?.posicao_id ?? "livre"}
             id="base" grande required onValor={setBase}
-            valorInicial={posicao ? agrupar(String(Math.round(posicao.vencimento_base))) : ""}
+            valorInicial={posicao ? agrupar(String(Math.round(posicao.vencimento_base))) : inicial.base ? agrupar(String(inicial.base)) : ""}
             placeholder="Ex.: 250 000"
           />
           {posicao && <span className="text-xs leading-4 text-muted">Preenchido com o valor da tabela oficial. Altere se o seu recibo indicar outro valor.</span>}

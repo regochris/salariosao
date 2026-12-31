@@ -12,7 +12,7 @@ const opcoes: { v: Perfil; titulo: string; texto: string }[] = [
   { v: "estudante", titulo: "Estudo ou procuro emprego", texto: "Vejo as médias salariais por profissão." },
 ];
 
-export function Registo({ inicial }: { inicial: Perfil }) {
+export function Registo({ inicial, seguinte }: { inicial: Perfil; seguinte?: string }) {
   const [perfil, setPerfil] = useState<Perfil>(inicial);
   const [estado, setEstado] = useState<"livre" | "a_enviar" | "enviado">("livre");
   const [erro, setErro] = useState("");
@@ -29,7 +29,7 @@ export function Registo({ inicial }: { inicial: Perfil }) {
       password: String(form.get("password")),
       options: {
         data: { tipo: perfil },
-        emailRedirectTo: `${window.location.origin}/auth/confirmar?seguinte=${perfil === "trabalhador" ? "/partilhar" : "/salarios"}`,
+        emailRedirectTo: `${window.location.origin}/auth/confirmar?seguinte=${encodeURIComponent(perfil === "trabalhador" ? (seguinte ? `/partilhar?seguinte=${encodeURIComponent(seguinte)}` : "/partilhar") : seguinte ?? "/salarios")}`,
       },
     });
     if (error) {
@@ -101,7 +101,7 @@ export function Registo({ inicial }: { inicial: Perfil }) {
       <button type="submit" disabled={estado === "a_enviar"} className={`${pillPrimary} h-[50px] disabled:opacity-50`}>
         {estado === "a_enviar" ? "A criar conta…" : perfil === "trabalhador" ? "Criar conta e partilhar" : "Criar conta"}
       </button>
-      <p className="m-0 text-center text-[15px]">Já tem conta? <Link href="/entrar">Entrar</Link></p>
+      <p className="m-0 text-center text-[15px]">Já tem conta? <Link href={seguinte ? `/entrar?seguinte=${encodeURIComponent(seguinte)}` : "/entrar"}>Entrar</Link></p>
       <p className="m-0 text-center text-xs text-muted">
         Ao criar conta aceita os <Link href="/termos">Termos</Link> e a <Link href="/privacidade">Política de privacidade</Link>.
       </p>

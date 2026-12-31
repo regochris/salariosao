@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HomeIcon, PlusCircleIcon, SearchIcon, UserIcon } from "./Icons";
+import { CalculatorIcon, HomeIcon, PlusCircleIcon, SearchIcon, UserIcon } from "./Icons";
 
 const items = [
   { href: "/", label: "Início", Icon: HomeIcon },
   { href: "/salarios", label: "Pesquisar", Icon: SearchIcon },
+  { href: "/irps", label: "IRPS", Icon: CalculatorIcon },
   { href: "/partilhar", label: "Partilhar", Icon: PlusCircleIcon },
   { href: "/conta", label: "Conta", Icon: UserIcon },
 ];
@@ -17,7 +18,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-surface/90 px-2 pt-1.5 pb-[max(env(safe-area-inset-bottom),12px)] backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-surface/90 px-2 pt-1.5 pb-[max(env(safe-area-inset-bottom),12px)] backdrop-blur-xl md:hidden"
     >
       {items.map(({ href, label, Icon }) => {
         const active = href === "/" ? path === "/" : path.startsWith(href);

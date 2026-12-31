@@ -11,7 +11,7 @@ const links = [
   { href: "/salarios", label: "Salários" },
   { href: "/funcao-publica", label: "Função pública" },
   { href: "/comparar", label: "Comparar" },
-  { href: "/metodologia", label: "Metodologia" },
+  { href: "/irps", label: "IRPS 2027" },
 ];
 
 export function Header() {

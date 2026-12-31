@@ -10,6 +10,7 @@ const itens = [
   { href: "/admin/decretos", nome: "Decretos e tabelas", d: "M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6" },
   { href: "/admin/utilizadores", nome: "Utilizadores", d: "M16 19c0-2.5-1.8-4-4-4s-4 1.5-4 4M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19c0-2-1.2-3.2-3-3.6M17 6.5a3 3 0 0 1 0 5" },
   { href: "/admin/mensagens", nome: "Mensagens", d: "M4 6h16v12H4zM4 7l8 6 8-6", chave: "mensagens" },
+  { href: "/admin/lembretes", nome: "Lembretes IRPS", d: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" },
 ] as const;
 
 export function AdminNav({ contagens }: { contagens: Record<string, number> }) {

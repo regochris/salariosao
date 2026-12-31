@@ -17,13 +17,21 @@ function Aviso({ titulo, texto, children }: { titulo: string; texto: string; chi
   );
 }
 
-export default async function Partilhar() {
+// Só caminhos internos (evita redireccionar para outros sites).
+const caminhoSeguro = (v?: string) => (v && v.startsWith("/") && !v.startsWith("//") ? v : undefined);
+const kz = (v?: string) => { const n = Number(String(v ?? "").replace(/\D/g, "")); return n > 0 && n < 1_000_000_000 ? n : undefined; };
+
+export default async function Partilhar({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const sp = await searchParams;
+  const seguinte = caminhoSeguro(sp.seguinte);
+  const inicial = { base: kz(sp.base), alimentacao: kz(sp.alimentacao), transporte: kz(sp.transporte) };
+  const aqui = `/partilhar?${new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => typeof e[1] === "string")).toString()}`;
   const u = await utilizadorAtual();
   if (!u) {
     return (
       <Aviso titulo="Partilhe o seu salário." texto="Para partilhar precisa de uma conta. Leva 1 minuto e os seus dados ficam anónimos.">
-        <Link href="/registo" className={pillPrimary}>Criar conta</Link>
-        <Link href="/entrar?seguinte=/partilhar" className={pillQuiet}>Já tenho conta</Link>
+        <Link href={seguinte ? `/registo?seguinte=${encodeURIComponent(seguinte)}` : "/registo"} className={pillPrimary}>Criar conta</Link>
+        <Link href={`/entrar?seguinte=${encodeURIComponent(aqui)}`} className={pillQuiet}>Já tenho conta</Link>
       </Aviso>
     );
   }
@@ -58,7 +66,7 @@ export default async function Partilhar() {
 
   return (
     <div className="mx-auto max-w-[560px] px-5 pt-6 pb-10">
-      <Formulario catalogo={catalogo} autorId={u.id} />
+      <Formulario catalogo={catalogo} autorId={u.id} inicial={inicial} seguinte={seguinte} />
     </div>
   );
 }

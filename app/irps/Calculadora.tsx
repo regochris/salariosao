@@ -10,43 +10,101 @@ import { label, pillPrimary, pillQuiet } from "@/lib/ui";
 
 export type ValoresIniciais = { base?: number; alimentacao?: number; transporte?: number; outros?: number };
 
+// O que a pessoa sabe sobre cada subsídio: não recebe, recebe e sabe o valor, ou recebe mas não sabe quanto.
+type Subsidio = { recebe: boolean; valor: number };
+
 export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
-  const [base, setBase] = useState(inicial.base ?? 0);
-  const [alimentacao, setAlimentacao] = useState(inicial.alimentacao ?? 0);
-  const [transporte, setTransporte] = useState(inicial.transporte ?? 0);
-  const [outros, setOutros] = useState(inicial.outros ?? 0);
+  const baseIni = inicial.base ?? 0;
+  const brutoIni = baseIni + (inicial.alimentacao ?? 0) + (inicial.transporte ?? 0) + (inicial.outros ?? 0);
+  const [base, setBase] = useState(baseIni);
+  const [bruto, setBruto] = useState(brutoIni > baseIni ? brutoIni : 0);
+  const [alim, setAlim] = useState<Subsidio>({ recebe: Boolean(inicial.alimentacao), valor: inicial.alimentacao ?? 0 });
+  const [transp, setTransp] = useState<Subsidio>({ recebe: Boolean(inicial.transporte), valor: inicial.transporte ?? 0 });
   const [deficiencia, setDeficiencia] = useState(false);
   const [detalhe, setDetalhe] = useState(false);
 
+  // Diferença entre o bruto e o base = tudo o que não é salário base (subsídios, prémios, complementos).
+  const temBruto = bruto > 0;
+  const erroBruto = temBruto && base > 0 && bruto < base;
+  const diferenca = temBruto && !erroBruto ? bruto - base : 0;
+
+  // Divide a diferença: primeiro os valores que a pessoa indicou; os que não sabe são estimados
+  // até 43 000 Kz cada (o limite que não paga imposto), sem passar do que resta da diferença.
+  let resto = diferenca;
+  const parte = (s: Subsidio) => {
+    if (!s.recebe || !s.valor) return 0;
+    const v = Math.min(s.valor, resto);
+    resto -= v;
+    return v;
+  };
+  let alimentacao = parte(alim);
+  let transporte = parte(transp);
+  const porEstimar = [alim.recebe && !alim.valor, transp.recebe && !transp.valor].filter(Boolean).length;
+  const cada = porEstimar ? Math.min(LIMITE_SUBSIDIO_2027, Math.floor(resto / porEstimar)) : 0;
+  if (alim.recebe && !alim.valor) { alimentacao = cada; resto -= cada; }
+  if (transp.recebe && !transp.valor) { transporte = cada; resto -= cada; }
+  const outros = Math.max(0, resto);
+  const estimado = porEstimar > 0 && diferenca > 0;
+  const excedeu = (alim.recebe ? alim.valor : 0) + (transp.recebe ? transp.valor : 0) > diferenca && diferenca > 0;
+
   const c = compararAnos({ base, alimentacao, transporte, outros }, { deficiencia });
-  const tem = base > 0;
+  const piorCaso = estimado ? compararAnos({ base, outros: diferenca }, { deficiencia }).a2027.liquido : null;
+  const tem = base > 0 && !erroBruto;
   const m = c.a2027;
 
-  const query = new URLSearchParams({ base: String(base), alimentacao: String(alimentacao), transporte: String(transporte), seguinte: "/irps/verificar-recibo" });
+  // Para a partilha só seguem os valores que a pessoa escreveu, nunca as estimativas.
+  const query = new URLSearchParams({ base: String(base), seguinte: "/irps/verificar-recibo" });
+  if (alim.recebe && alim.valor) query.set("alimentacao", String(alimentacao));
+  if (transp.recebe && transp.valor) query.set("transporte", String(transporte));
+
+  const blocoSubsidio = (id: string, nome: string, s: Subsidio, set: (s: Subsidio) => void) => (
+    <div className={`flex flex-col gap-2 rounded-[4px] border p-4 ${s.recebe ? "border-primary bg-primary-soft" : "border-line"}`}>
+      <label className="flex min-h-6 cursor-pointer items-center gap-3 text-[15px] font-medium">
+        <input type="checkbox" checked={s.recebe} onChange={(e) => set({ recebe: e.target.checked, valor: e.target.checked ? s.valor : 0 })} className="size-5 accent-[var(--primary)]" />
+        Recebo subsídio de {nome}
+      </label>
+      {s.recebe && (
+        <div className="flex flex-col gap-1.5 pl-8">
+          <label htmlFor={id} className="text-[13px] text-muted">Valor por mês <span className="font-normal">(deixe vazio se não souber)</span></label>
+          <CampoDinheiro id={id} valor={s.valor} onValor={(v) => set({ ...s, valor: v })} placeholder="Não sei" />
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
-      <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()} aria-label="Dados do salário">
+      <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()} aria-label="Dados do salário">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="base" className={label}>Salário base mensal</label>
           <CampoDinheiro id="base" valor={base} onValor={setBase} grande placeholder="Ex.: 300 000" />
           <span className="text-xs leading-4 text-muted">O valor que consta no contrato, antes dos descontos do INSS e do IRPS.</span>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="alimentacao" className={label}>Subsídio de alimentação</label>
-            <CampoDinheiro id="alimentacao" valor={alimentacao} onValor={setAlimentacao} placeholder="0" />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="transporte" className={label}>Subsídio de transporte</label>
-            <CampoDinheiro id="transporte" valor={transporte} onValor={setTransporte} placeholder="0" />
-          </div>
-        </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="outros" className={label}>Outros subsídios e prémios mensais <span className="font-normal text-muted">(opcional)</span></label>
-          <CampoDinheiro id="outros" valor={outros} onValor={setOutros} placeholder="Renda, risco, turno…" />
-          <span className="text-xs leading-4 text-muted">Até {formatKz(LIMITE_SUBSIDIO_2027)} por mês, alimentação e transporte não pagam imposto. Os outros subsídios pagam.</span>
+          <label htmlFor="bruto" className={label}>Salário bruto total <span className="font-normal text-muted">(opcional)</span></label>
+          <CampoDinheiro id="bruto" valor={bruto} onValor={setBruto} placeholder="Base + subsídios, antes dos descontos" />
+          <span id="ajuda-bruto" aria-live="polite" className={`text-xs leading-4 ${erroBruto ? "text-error" : "text-muted"}`}>
+            {erroBruto
+              ? "O bruto não pode ser menor do que o salário base."
+              : diferenca > 0
+                ? `Diferença de ${formatKz(diferenca)} por mês em subsídios e outros valores.`
+                : "Se só recebe o salário base, deixe vazio."}
+          </span>
         </div>
+
+        {diferenca > 0 && (
+          <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+            <legend className="mb-2 text-sm font-medium">Dessa diferença, que subsídios recebe?</legend>
+            {blocoSubsidio("alimentacao", "alimentação", alim, setAlim)}
+            {blocoSubsidio("transporte", "transporte", transp, setTransp)}
+            <p className="m-0 text-xs leading-4 text-muted">
+              Alimentação e transporte não pagam imposto até {formatKz(LIMITE_SUBSIDIO_2027)} por mês cada. O resto da diferença
+              {outros > 0 ? ` (${formatKz(outros)})` : ""} conta como outros subsídios e paga imposto.
+            </p>
+            {excedeu && <p role="alert" className="m-0 text-xs leading-4 text-error">Os valores indicados passam a diferença entre o bruto e o base. Usámos só até {formatKz(diferenca)}.</p>}
+          </fieldset>
+        )}
+
         <label className="flex min-h-11 cursor-pointer items-start gap-3 text-[15px] leading-[22px]">
           <input type="checkbox" checked={deficiencia} onChange={(e) => setDeficiencia(e.target.checked)} className="mt-1 size-5 accent-[var(--primary)]" />
           <span>Tenho incapacidade igual ou superior a 50% <span className="block text-[13px] text-muted">Isenção do art. 19.º, se o total de rendimentos no ano não passar de 25 milhões Kz.</span></span>
@@ -66,6 +124,11 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
             ) : (
               <span className="text-[17px] text-muted">{m.imposto === 0 ? "Este salário não paga imposto, tal como em 2026." : "Sem diferença face a 2026."}</span>
             )
+          )}
+          {tem && estimado && piorCaso != null && piorCaso !== m.liquido && (
+            <span className="num text-[13px] leading-[18px] text-muted">
+              Estimativa: assumimos até {formatKz(LIMITE_SUBSIDIO_2027)} por subsídio que não sabe o valor. Se forem tributados por inteiro, o líquido fica em {formatKz(piorCaso)}.
+            </span>
           )}
           {tem && (
             <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[13px] text-muted">

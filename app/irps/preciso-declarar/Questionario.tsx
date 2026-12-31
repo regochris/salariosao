@@ -60,7 +60,7 @@ export function Questionario() {
 
   const obrigado = tem("salario2") || tem("conta_propria") || tem("rendas");
   const motivos: string[] = [];
-  if (tem("salario2")) motivos.push("Recebeu salário de mais de uma entidade patronal no ano (art. 52.º, n.º 3).");
+  if (tem("salario2")) motivos.push("Recebeu salário de mais de uma entidade patronal no ano (art. 52.º, n.º 3). Veja o acerto estimado na ferramenta «Dois empregos ou mais».");
   if (tem("conta_propria")) motivos.push("Tem rendimentos por conta própria (categoria B).");
   if (tem("rendas")) motivos.push("Recebeu rendas (categoria D).");
 

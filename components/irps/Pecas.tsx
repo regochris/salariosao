@@ -66,6 +66,7 @@ export function ConviteRecibo({ partilharHref = "/partilhar?seguinte=/irps/verif
 
 const ferramentas = [
   { href: "/irps/calculadora", nome: "Salário líquido", texto: "Quanto recebe em 2027 e a diferença para 2026." },
+  { href: "/irps/varios-empregos", nome: "Dois empregos ou mais", texto: "O acerto do IRPS na declaração de Março." },
   { href: "/irps/natal-ferias", nome: "Subsídio de Natal e férias", texto: "A nova taxa fixa de 10%." },
   { href: "/irps/independentes", nome: "Trabalho por conta própria", texto: "Prestadores de serviços, vendedores e criadores de conteúdo." },
   { href: "/irps/rendas", nome: "Rendas de casa", texto: "Para quem arrenda um imóvel." },

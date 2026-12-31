@@ -402,3 +402,43 @@ export const SALARIOS_PAGINAS = [
 ];
 
 export const pct = (v: number, casas = 1) => `${(v * 100).toLocaleString("pt-AO", { maximumFractionDigits: casas })}%`;
+
+// ---------- Vários empregadores (categoria A) ----------
+
+export type ResultadoVariosEmpregos = {
+  empregos: ResultadoMes[];
+  retidoMes: number;
+  retidoAno: number;
+  colectavelAno: number;
+  impostoAno: number;
+  escalaoAno: number;
+  acerto: number;
+};
+
+/**
+ * Cada empregador retém pela tabela mensal como se fosse o único salário. Na declaração anual
+ * (obrigatória com mais de uma entidade patronal, art. 52.º, n.º 3) o rendimento de todos os empregos
+ * é somado e liquidado pela Tabela Geral (Anexo I); a diferença face ao retido paga-se ou é devolvida.
+ * Estimativa para 12 meses iguais, sem subsídios de Natal e férias. O limite de 43 000 Kz da alimentação
+ * e do transporte aplica-se à pessoa, por isso é contado uma só vez no total.
+ * Interpretação dos art. 29.º, 38.º e 52.º, a confirmar quando a AGT publicar o modelo da declaração.
+ */
+export function calcularVariosEmpregos(empregos: Remuneracao[]): ResultadoVariosEmpregos {
+  const meses = empregos.map((e) => calcularMes(e, 2027));
+  const retidoMes = meses.reduce((t, m) => t + m.imposto, 0);
+  const somar = (k: keyof Remuneracao) => empregos.reduce((t, e) => t + pos(e[k] ?? 0), 0);
+  const bruto = meses.reduce((t, m) => t + m.bruto, 0);
+  const inss = meses.reduce((t, m) => t + m.inss, 0);
+  const naoSujeito = Math.min(somar("alimentacao"), LIMITE_SUBSIDIO_2027) + Math.min(somar("transporte"), LIMITE_SUBSIDIO_2027);
+  const colectavelAno = pos(bruto - inss - naoSujeito) * 12;
+  const impostoAno = aplicarTabela(TABELA_IRPS_ANUAL, colectavelAno);
+  return {
+    empregos: meses,
+    retidoMes: r0(retidoMes),
+    retidoAno: r0(retidoMes * 12),
+    colectavelAno: r0(colectavelAno),
+    impostoAno: r0(impostoAno),
+    escalaoAno: escalaoDe(TABELA_IRPS_ANUAL, colectavelAno),
+    acerto: r0(impostoAno - retidoMes * 12),
+  };
+}

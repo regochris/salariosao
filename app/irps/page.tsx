@@ -21,6 +21,7 @@ const icones: Record<string, string> = {
   rendas: "M3 10.5 12 3l9 7.5V21H3zM9 21v-6h6v6",
   declarar: "M5 4h14v17H5zM9 2v4M15 2v4M5 9h14M9 14l2 2 4-4",
   recibo: "M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h3",
+  empregos: "M3 8h8v13H3zM13 3h8v18h-8zM6 12h2M6 16h2M16 7h2M16 11h2M16 15h2",
 };
 
 function Icone({ d }: { d: string }) {
@@ -33,6 +34,7 @@ function Icone({ d }: { d: string }) {
 
 const ferramentas = [
   { href: "/irps/natal-ferias", icone: "natal", nome: "Subsídio de Natal e de férias", para: "Trabalhadores", texto: "Quanto recebe com a nova taxa fixa de 10%." },
+  { href: "/irps/varios-empregos", icone: "empregos", nome: "Dois empregos ou mais", para: "Quem acumula empregos", texto: "Quanto pode ter de pagar a mais na declaração de Março." },
   { href: "/irps/independentes", icone: "independentes", nome: "Trabalho por conta própria", para: "Freelancers, vendedores, criadores de conteúdo", texto: "Quanto paga no ano e quanto guardar por mês." },
   { href: "/irps/rendas", icone: "rendas", nome: "Rendas de casa", para: "Senhorios", texto: "O imposto sobre as rendas e as obrigações do senhorio." },
   { href: "/irps/preciso-declarar", icone: "declarar", nome: "Preciso de declarar?", para: "Todos", texto: "Questionário de 1 minuto, prazos e lembretes." },
@@ -51,7 +53,7 @@ export default function Irps() {
       />
 
       <section aria-label="Ferramentas do IRPS" className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-        <Link href="/irps/calculadora" className="card ink flex flex-col justify-between gap-8 rounded-tile bg-bg p-6 text-ink md:col-span-2 md:p-8 lg:row-span-2">
+        <Link href="/irps/calculadora" className="card ink flex flex-col justify-between gap-8 rounded-tile bg-bg p-6 text-ink md:col-span-2 md:p-8 lg:col-span-3 lg:flex-row lg:items-end">
           <div className="flex flex-col gap-3">
             <Icone d={icones.salario} />
             <span className="text-[13px] font-semibold tracking-[0.2px] text-muted uppercase">Mais usada · Trabalhadores</span>

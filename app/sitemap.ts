@@ -9,7 +9,7 @@ const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://salariosao-86ff.verce
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixas = ["", "/salarios", "/funcao-publica", "/comparar", "/metodologia", "/partilhar"];
-  const irps = ["/irps", "/irps/calculadora", "/irps/natal-ferias", "/irps/independentes", "/irps/rendas", "/irps/preciso-declarar", "/irps/verificar-recibo", "/irps/salario"];
+  const irps = ["/irps", "/irps/calculadora", "/irps/varios-empregos", "/irps/natal-ferias", "/irps/independentes", "/irps/rendas", "/irps/preciso-declarar", "/irps/verificar-recibo", "/irps/salario"];
   let cargos: string[] = [];
   try {
     cargos = (await listaCargos()).map((c) => `/salarios/${c.slug}`);

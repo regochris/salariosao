@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const itens = [
   { href: "/irps/calculadora", nome: "Salário líquido" },
+  { href: "/irps/varios-empregos", nome: "Dois empregos" },
   { href: "/irps/natal-ferias", nome: "Natal e férias" },
   { href: "/irps/independentes", nome: "Conta própria" },
   { href: "/irps/rendas", nome: "Rendas" },

@@ -94,13 +94,23 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
 
         {diferenca > 0 && (
           <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-            <legend className="mb-2 text-sm font-medium">Dessa diferença, que subsídios recebe?</legend>
+            <legend className="mb-1 text-sm font-medium">Como se divide a diferença de {formatKz(diferenca)}?</legend>
+            <p className="m-0 mb-1 text-xs leading-4 text-muted">
+              Só a alimentação e o transporte têm uma parte sem imposto (até {formatKz(LIMITE_SUBSIDIO_2027)} por mês cada). Marque-os se os recebe.
+              O que sobrar é tratado como os restantes subsídios.
+            </p>
             {blocoSubsidio("alimentacao", "alimentação", alim, setAlim)}
             {blocoSubsidio("transporte", "transporte", transp, setTransp)}
-            <p className="m-0 text-xs leading-4 text-muted">
-              Alimentação e transporte não pagam imposto até {formatKz(LIMITE_SUBSIDIO_2027)} por mês cada. O resto da diferença
-              {outros > 0 ? ` (${formatKz(outros)})` : ""} conta como outros subsídios e paga imposto.
-            </p>
+            <div className="flex items-start justify-between gap-3 rounded-[4px] border border-line bg-surface p-4">
+              <span className="flex flex-col text-[15px] font-medium">
+                Restantes subsídios
+                <span className="text-[13px] font-normal text-muted">Renda de casa, isolamento, risco, turno, comunicações, complementos, prémios…</span>
+              </span>
+              <span className="flex shrink-0 flex-col items-end">
+                <span className="num text-[17px] font-semibold">{formatKz(outros)}</span>
+                <span className="text-[12px] font-medium text-warning">Pagam IRPS</span>
+              </span>
+            </div>
             {excedeu && <p role="alert" className="m-0 text-xs leading-4 text-error">Os valores indicados passam a diferença entre o bruto e o base. Usámos só até {formatKz(diferenca)}.</p>}
           </fieldset>
         )}
@@ -156,6 +166,9 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
                   </thead>
                   <tbody>
                     {([
+                      ["Salário base", base, base],
+                      ["Subsídios de alimentação e transporte", alimentacao + transporte, alimentacao + transporte],
+                      ["Restantes subsídios (pagam imposto)", outros, outros],
                       ["Remuneração bruta", c.a2026.bruto, m.bruto],
                       ["INSS (3%)", -c.a2026.inss, -m.inss],
                       ["Subsídios que não pagam imposto", -c.a2026.naoSujeito, -m.naoSujeito],
@@ -163,7 +176,7 @@ export function Calculadora({ inicial = {} }: { inicial?: ValoresIniciais }) {
                       ["Imposto", -c.a2026.imposto, -m.imposto],
                       ["Salário líquido", c.a2026.liquido, m.liquido],
                     ] as [string, number, number][]).map(([n, a, b], i) => (
-                      <tr key={n} className={i === 5 ? "font-semibold" : ""}>
+                      <tr key={n} className={n === "Salário líquido" || n === "Remuneração bruta" ? "font-semibold" : ""}>
                         <th scope="row" className="border-b border-line py-2 text-left font-normal">{n}</th>
                         <td className="border-b border-line py-2 text-right">{a < 0 ? `− ${formatKz(-a)}` : formatKz(a)}</td>
                         <td className="border-b border-line py-2 text-right">{b < 0 ? `− ${formatKz(-b)}` : formatKz(b)}</td>
